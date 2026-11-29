@@ -2,8 +2,11 @@ const CACHE = "bunkmate-shell-__BUNKMATE_VERSION__";
 const SHELL = [
   "/",
   "/manifest.webmanifest",
-  "/favicon.png",
+  "/favicon-light.png",
+  "/favicon-dark.png",
   "/icons/apple-touch-icon.png",
+  "/icons/apple-touch-icon-light.png",
+  "/icons/apple-touch-icon-dark.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/maskable-512.png",

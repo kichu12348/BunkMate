@@ -97,6 +97,10 @@ export const Route = createRootRoute({
       },
       {
         rel: "apple-touch-icon",
+        href: "/icons/apple-touch-icon.png",
+      },
+      {
+        rel: "apple-touch-icon",
         href: "/icons/apple-touch-icon-light.png",
         media: "(prefers-color-scheme: light)",
       },
