@@ -10,7 +10,7 @@ import {
   AttendanceType,
   DailyAttendance,
   ApiError,
-  CourseSchedule
+  CourseSchedule,
 } from "../types/api";
 import { daysAttended } from "../utils/daysAttended";
 
@@ -35,7 +35,7 @@ class AttendanceService {
         }
         return config;
       },
-      (error) => Promise.reject(error)
+      (error) => Promise.reject(error),
     );
 
     // Add response interceptor for error handling
@@ -46,7 +46,7 @@ class AttendanceService {
           kvHelper.clearAuthToken();
         }
         return Promise.reject(this.handleApiError(error));
-      }
+      },
     );
   }
 
@@ -72,13 +72,14 @@ class AttendanceService {
   }> {
     try {
       const response: AxiosResponse<AttendanceApiResponse> =
-        await this.api.request<AttendanceApiResponse>(studentRequests.detailedAttendance());
+        await this.api.request<AttendanceApiResponse>(
+          studentRequests.detailedAttendance(),
+        );
 
       const courseSchedule = daysAttended(response.data);
       const transformedData = this.transformAttendanceResponse(response.data);
-      
-      return { transformedData, courseSchedule };
 
+      return { transformedData, courseSchedule };
     } catch (error) {
       // If the API fails, there's no cache to fall back on.
       // The store will handle the error.
@@ -87,7 +88,7 @@ class AttendanceService {
   }
 
   private transformAttendanceResponse(
-    apiData: AttendanceApiResponse
+    apiData: AttendanceApiResponse,
   ): AttendanceDetailedResponse {
     const subjects: SubjectAttendance[] = [];
 
@@ -96,7 +97,7 @@ class AttendanceService {
       const courseAttendance = this.calculateCourseAttendance(
         course,
         apiData.studentAttendanceData,
-        apiData.attendanceTypes
+        apiData.attendanceTypes,
       );
 
       if (courseAttendance) {
@@ -107,11 +108,11 @@ class AttendanceService {
     // Calculate overall percentage
     const totalClasses = subjects.reduce(
       (sum, subject) => sum + subject.total_classes,
-      0
+      0,
     );
     const totalAttended = subjects.reduce(
       (sum, subject) => sum + subject.attended_classes,
-      0
+      0,
     );
     const overallPercentage =
       totalClasses > 0 ? (totalAttended / totalClasses) * 100 : 0;
@@ -126,7 +127,7 @@ class AttendanceService {
   private calculateCourseAttendance(
     course: Course,
     studentData: Record<string, DailyAttendance>,
-    attendanceTypes: Record<string, AttendanceType>
+    attendanceTypes: Record<string, AttendanceType>,
   ): SubjectAttendance | null {
     let totalClasses = 0;
     let attendedClasses = 0;
@@ -176,7 +177,7 @@ class AttendanceService {
   }
 
   private getAttendanceStatus(
-    percentage: number
+    percentage: number,
   ): "safe" | "warning" | "danger" {
     if (percentage < ATTENDANCE_THRESHOLDS.DANGER) return "danger";
     if (percentage < ATTENDANCE_THRESHOLDS.WARNING) return "warning";
@@ -188,7 +189,9 @@ class AttendanceService {
     total_subjects: number;
   }> {
     try {
-      const response: AxiosResponse<any> = await this.api.request(studentRequests.attendanceSummary());
+      const response: AxiosResponse<any> = await this.api.request(
+        studentRequests.attendanceSummary(),
+      );
 
       return {
         overall_percentage: response.data.overall_percentage || 0,

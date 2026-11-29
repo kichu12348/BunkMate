@@ -1,0 +1,46 @@
+.monthBar {
+  margin-top: 8px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.weekday {
+  text-align: center;
+  font-size: 11px;
+  color: var(--secondary-text);
+  padding-bottom: 6px;
+}
+
+.dayCell {
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  display: grid;
+  place-content: center;
+  min-height: 34px;
+  gap: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(
+    in srgb,
+    var(--tone, var(--border)) 45%,
+    var(--surface)
+  );
+  font-size: 12px;
+}
+
+.dayCell small {
+  font-size: 8px;
+}
+
+.adjacent {
+  visibility: hidden;
+}

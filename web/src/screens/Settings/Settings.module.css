@@ -1,0 +1,46 @@
+.header {
+  padding: 20px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.accountCard {
+  border: 1px solid color-mix(in srgb, var(--error) 19%, transparent);
+}
+
+.switch {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  border-radius: 25px;
+  background: var(--border);
+}
+
+.switch > span {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: translate 0.2s ease;
+}
+
+.switchItem[aria-checked="true"] .switch {
+  background: var(--primary);
+}
+
+.switchItem[aria-checked="true"] .switch > span {
+  translate: 30px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--error);
+  padding: 16px 20px 22px;
+}

@@ -29,7 +29,6 @@ interface AttendanceDayViewProps {
   onUpdate?: () => void;
 }
 
-
 interface EditModalDataProps {
   attendance: string;
   hour: number;
@@ -44,7 +43,4 @@ interface EditModalDataProps {
   final_attendance?: string;
 }
 
-export type {
-  AttendanceDayViewProps,
-  EditModalDataProps,
-};
+export type { AttendanceDayViewProps, EditModalDataProps };

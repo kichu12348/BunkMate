@@ -1,0 +1,37 @@
+.backHeader {
+  padding: 18px var(--gutter);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.content {
+  padding-top: 8px;
+}
+
+.note {
+  display: flex;
+  gap: 8px;
+  margin: 0 20px 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warning) 10%, var(--surface));
+  color: var(--secondary-text);
+  font-size: 0.8125rem;
+}
+
+.noteIcon {
+  color: var(--warning);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  padding: 0 20px 20px;
+}
+
+.limitNote {
+  padding-inline: 20px;
+}

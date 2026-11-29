@@ -1,3 +1,3 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Report } from '../components/report'
-export const Route = createFileRoute('/report')({ component: Report })
+import { createFileRoute } from "@tanstack/react-router";
+import { Report } from "../screens/Report";
+export const Route = createFileRoute("/report")({ component: Report });

@@ -1,0 +1,29 @@
+.academic {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.academic p {
+  font-size: 0.875rem;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+.dropdown {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  text-align: start;
+}
+
+.dropdownIcon {
+  color: var(--secondary-text);
+}

@@ -34,13 +34,15 @@ class NotificationsService {
         }
         return config;
       },
-      (error) => Promise.reject(error)
+      (error) => Promise.reject(error),
     );
   }
 
   async getNotifications(): Promise<Notification[]> {
     try {
-      const response = await this.api.request<Notification[]>(studentRequests.alerts());
+      const response = await this.api.request<Notification[]>(
+        studentRequests.alerts(),
+      );
       return response.data;
     } catch (error) {
       console.error("Error fetching notifications:", error);

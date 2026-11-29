@@ -1,1 +1,1 @@
-export * from '@bunkmate/core/attendance-helpers'
+export * from "@bunkmate/core/attendance-helpers";

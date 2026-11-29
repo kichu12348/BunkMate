@@ -1,0 +1,32 @@
+.form {
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--border) 25%, transparent);
+}
+
+.passwordField {
+  position: relative;
+  display: block;
+}
+
+.passwordField input {
+  padding-inline-end: 50px !important;
+}
+
+.toggleButton {
+  position: absolute;
+  inset: 1px 2px auto auto;
+  color: var(--secondary-text);
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin: 16px 4px 0;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+}

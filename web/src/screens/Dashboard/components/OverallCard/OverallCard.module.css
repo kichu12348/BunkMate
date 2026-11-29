@@ -1,0 +1,87 @@
+.card {
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  margin: 0 0 16px;
+}
+
+.title {
+  padding: 12px 16px;
+}
+
+.titleIcon {
+  color: var(--secondary-text);
+}
+
+.body {
+  padding: 20px;
+}
+
+.score {
+  text-align: center;
+}
+
+.score strong {
+  display: block;
+  font-size: 42px;
+  margin-bottom: 4px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.score p {
+  color: var(--secondary-text);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.updated {
+  display: inline-block;
+  font-size: 12px;
+  appearance: none;
+  border: 0;
+  padding: 5px 0;
+  background: transparent;
+  color: var(--secondary-text);
+}
+
+.statusCounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 20px;
+  text-align: center;
+}
+
+.statusCounts > div {
+  display: grid;
+  gap: 4px;
+  padding-block: 10px;
+}
+
+.statusCounts strong {
+  font-size: 20px;
+}
+
+.statusCounts span {
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+
+.ktuLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  padding: 12px 16px;
+  margin: 0 20px 20px;
+  color: var(--secondary-text);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.ktuChevron {
+  margin-left: auto;
+}

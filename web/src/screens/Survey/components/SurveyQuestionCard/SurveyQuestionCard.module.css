@@ -1,0 +1,50 @@
+.question h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 1rem;
+  line-height: 1.45;
+  scroll-margin-top: 100px;
+}
+
+.question h3 > span:first-child {
+  flex: none;
+  min-width: 38px;
+  text-align: center;
+  padding: 3px 7px;
+  border-radius: 6px;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+  font-size: 0.8125rem;
+}
+
+.question h3 em {
+  color: var(--error);
+  font-style: normal;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  min-height: 51px;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.choice:has(:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+}
+
+.choice input[type="radio"] {
+  width: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--primary);
+}

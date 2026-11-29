@@ -1,0 +1,46 @@
+.card {
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 25%, transparent);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.card h3 {
+  margin-bottom: 4px;
+  font-size: 1.0625rem;
+}
+
+.card p,
+.missed {
+  color: var(--secondary-text);
+  font-size: 0.8125rem;
+}
+
+.missed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 32%, transparent);
+}
+
+.hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hours li {
+  color: var(--error);
+  border: 1px dashed var(--error);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}

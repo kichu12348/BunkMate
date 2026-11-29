@@ -9,5 +9,4 @@ export interface DutyLeave {
   approved: boolean;
   createdAt: number;
 }
-import type { DutyLeaveHours } from '@bunkmate/core/duty-leave'
-
+import type { DutyLeaveHours } from "@bunkmate/core/duty-leave";

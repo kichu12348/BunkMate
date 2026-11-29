@@ -10,7 +10,7 @@ export class AttendanceDatabase {
     year: number,
     month: number,
     day: number,
-    hour: number
+    hour: number,
   ): Promise<CourseSchedule | null> {
     try {
       const key = `${subjectId}-${year}-${month}-${day}-${hour}`;
@@ -18,7 +18,7 @@ export class AttendanceDatabase {
       if (recordData) {
         return JSON.parse(recordData) as CourseSchedule;
       }
-      
+
       return null;
     } catch (error) {
       console.error("Error getting attendance record:", error);
@@ -35,7 +35,7 @@ export class AttendanceDatabase {
     month: number,
     day: number,
     hour: number,
-    record: CourseSchedule
+    record: CourseSchedule,
   ): Promise<void> {
     try {
       const key = `${subjectId}-${year}-${month}-${day}-${hour}`;
@@ -54,7 +54,7 @@ export class AttendanceDatabase {
     year: number,
     month: number,
     day: number,
-    hour: number
+    hour: number,
   ): Promise<void> {
     try {
       const key = `${subjectId}-${year}-${month}-${day}-${hour}`;
@@ -73,7 +73,7 @@ export class AttendanceDatabase {
     year: number,
     month: number,
     day: number,
-    hour: number
+    hour: number,
   ): Promise<boolean> {
     try {
       const key = `${subjectId}-${year}-${month}-${day}-${hour}`;
@@ -91,19 +91,25 @@ export class AttendanceDatabase {
     subjectId: string,
     year: number,
     month: number,
-    day: number
+    day: number,
   ): Promise<CourseSchedule[]> {
     try {
       const records: CourseSchedule[] = [];
-      
+
       // Check for records across all possible hours (1-12 typically)
       for (let hour = 1; hour <= 12; hour++) {
-        const record = await this.getAttendanceRecord(subjectId, year, month, day, hour);
+        const record = await this.getAttendanceRecord(
+          subjectId,
+          year,
+          month,
+          day,
+          hour,
+        );
         if (record) {
           records.push(record);
         }
       }
-      
+
       return records;
     } catch (error) {
       console.error("Error getting attendance records for date:", error);
@@ -121,23 +127,34 @@ export class AttendanceDatabase {
     day: number,
     hour: number,
     allSubjectIds: string[],
-    excludeSubjectId?: string
+    excludeSubjectId?: string,
   ): Promise<{ hasConflict: boolean; conflictingSubject?: string }> {
     try {
       for (const subjectId of allSubjectIds) {
         if (excludeSubjectId && subjectId === excludeSubjectId) {
           continue; // Skip the subject we're trying to add attendance for
         }
-        
-        const record = await this.getAttendanceRecord(subjectId, year, month, day, hour);
-        if (record && (record.user_attendance || record.teacher_attendance || record.final_attendance)) {
+
+        const record = await this.getAttendanceRecord(
+          subjectId,
+          year,
+          month,
+          day,
+          hour,
+        );
+        if (
+          record &&
+          (record.user_attendance ||
+            record.teacher_attendance ||
+            record.final_attendance)
+        ) {
           return {
             hasConflict: true,
-            conflictingSubject: subjectId
+            conflictingSubject: subjectId,
           };
         }
       }
-      
+
       return { hasConflict: false };
     } catch (error) {
       console.error("Error checking time slot conflict:", error);
@@ -153,18 +170,50 @@ export class AttendanceDatabase {
     month: number,
     day: number,
     hour: number,
-    excludeSubjectId?: string
+    excludeSubjectId?: string,
   ): Promise<{ hasConflict: boolean; conflictingSubject?: string }> {
     try {
       // Common subject ID patterns (you may need to adjust these based on your app's subject ID format)
       const commonSubjectIds = [
-        '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
-        '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
-        '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
       ];
-      
+
       return await this.checkTimeSlotConflictWithSubjects(
-        year, month, day, hour, commonSubjectIds, excludeSubjectId
+        year,
+        month,
+        day,
+        hour,
+        commonSubjectIds,
+        excludeSubjectId,
       );
     } catch (error) {
       console.error("Error checking time slot conflict:", error);
@@ -180,22 +229,34 @@ export class AttendanceDatabase {
     year: number,
     month: number,
     day: number,
-    hour: number
+    hour: number,
   ): Promise<boolean> {
     try {
       // Check if this time slot is already occupied by another subject
-      const { hasConflict } = await this.checkTimeSlotConflict(year, month, day, hour, subjectId);
-      
+      const { hasConflict } = await this.checkTimeSlotConflict(
+        year,
+        month,
+        day,
+        hour,
+        subjectId,
+      );
+
       if (hasConflict) {
         return true;
       }
-      
+
       // Also check if the current subject has a conflict flag set
-      const record = await this.getAttendanceRecord(subjectId, year, month, day, hour);
+      const record = await this.getAttendanceRecord(
+        subjectId,
+        year,
+        month,
+        day,
+        hour,
+      );
       if (record && record.is_conflict === 1) {
         return true;
       }
-      
+
       return false;
     } catch (error) {
       console.error("Error checking for conflicts:", error);
@@ -214,24 +275,32 @@ export class AttendanceDatabase {
     hour: number,
     attendance: "Present" | "Absent",
     existingRecord?: CourseSchedule,
-    allSubjectIds?: string[]
+    allSubjectIds?: string[],
   ): Promise<CourseSchedule> {
     try {
       // Check for time slot conflicts before marking attendance
       if (allSubjectIds) {
-        const { hasConflict, conflictingSubject } = await this.checkTimeSlotConflictWithSubjects(
-          year, month, day, hour, allSubjectIds, subjectId
-        );
-        
+        const { hasConflict, conflictingSubject } =
+          await this.checkTimeSlotConflictWithSubjects(
+            year,
+            month,
+            day,
+            hour,
+            allSubjectIds,
+            subjectId,
+          );
+
         if (hasConflict) {
-          throw new Error(`Time slot conflict: Subject ${conflictingSubject} already has attendance for ${hour}:00 on ${day}/${month}/${year}`);
+          throw new Error(
+            `Time slot conflict: Subject ${conflictingSubject} already has attendance for ${hour}:00 on ${day}/${month}/${year}`,
+          );
         }
       }
 
       const attendanceValue = attendance === "Present" ? "present" : "absent";
-      
+
       let record: CourseSchedule;
-      
+
       if (existingRecord) {
         // Update existing record
         record = {
@@ -243,7 +312,7 @@ export class AttendanceDatabase {
           updated_at: Date.now(),
           last_user_update: Date.now(),
         };
-        
+
         // Don't check for conflicts here - let the display logic handle it
         // Just mark that this was entered by student
         record.is_conflict = 0; // Reset conflict flag, will be calculated during display
@@ -269,7 +338,14 @@ export class AttendanceDatabase {
         };
       }
 
-      await this.saveAttendanceRecord(subjectId, year, month, day, hour, record);
+      await this.saveAttendanceRecord(
+        subjectId,
+        year,
+        month,
+        day,
+        hour,
+        record,
+      );
       return record;
     } catch (error) {
       console.error("Error marking attendance:", error);
@@ -286,10 +362,16 @@ export class AttendanceDatabase {
     month: number,
     day: number,
     hour: number,
-    resolution: "accept_teacher" | "keep_user"
+    resolution: "accept_teacher" | "keep_user",
   ): Promise<CourseSchedule> {
     try {
-      const existingRecord = await this.getAttendanceRecord(subjectId, year, month, day, hour);
+      const existingRecord = await this.getAttendanceRecord(
+        subjectId,
+        year,
+        month,
+        day,
+        hour,
+      );
       if (!existingRecord) {
         throw new Error("No record found to resolve conflict");
       }
@@ -308,7 +390,14 @@ export class AttendanceDatabase {
         updatedRecord.is_user_override = 1;
       }
 
-      await this.saveAttendanceRecord(subjectId, year, month, day, hour, updatedRecord);
+      await this.saveAttendanceRecord(
+        subjectId,
+        year,
+        month,
+        day,
+        hour,
+        updatedRecord,
+      );
       return updatedRecord;
     } catch (error) {
       console.error("Error resolving conflict:", error);
@@ -319,33 +408,35 @@ export class AttendanceDatabase {
   /**
    * Get all manual attendance records from database
    */
-  static async getAllManualAttendanceRecords(): Promise<Map<string, CourseSchedule[]>> {
+  static async getAllManualAttendanceRecords(): Promise<
+    Map<string, CourseSchedule[]>
+  > {
     try {
       const allKeys = await database.getAllKeys();
-      const attendanceKeys = allKeys.filter(key => 
-        key.includes('-') && key.split('-').length === 5
+      const attendanceKeys = allKeys.filter(
+        (key) => key.includes("-") && key.split("-").length === 5,
       );
-      
+
       const recordsMap = new Map<string, CourseSchedule[]>();
-      
+
       for (const key of attendanceKeys) {
         try {
           const recordData = await database.get(key);
           if (recordData) {
             const record = JSON.parse(recordData) as CourseSchedule;
             const subjectId = record.subject_id;
-            
+
             if (!recordsMap.has(subjectId)) {
               recordsMap.set(subjectId, []);
             }
-            
+
             recordsMap.get(subjectId)!.push(record);
           }
         } catch (parseError) {
           console.warn(`Failed to parse record for key ${key}:`, parseError);
         }
       }
-      
+
       return recordsMap;
     } catch (error) {
       console.error("Error getting all manual attendance records:", error);

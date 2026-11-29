@@ -1,0 +1,17 @@
+.block {
+  margin-bottom: 20px;
+}
+
+.block h2 {
+  margin-bottom: 8px;
+}
+
+.assignmentsLink {
+  border-radius: 8px;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+
+.assignmentsChevron {
+  margin-left: auto;
+}

@@ -1,0 +1,30 @@
+.header {
+  padding: 16px 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+}
+
+.markButton {
+  border: 0;
+  border-radius: 16px;
+  padding: 6px 12px;
+  color: var(--surface);
+  background: var(--primary);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.unreadBanner {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 13%, var(--background));
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.list {
+  padding: 4px 16px;
+}

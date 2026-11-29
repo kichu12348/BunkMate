@@ -1,4 +1,8 @@
-export const ATTENDANCE_THRESHOLDS = { DANGER: 75, WARNING: 80, SAFE: 85 } as const;
+export const ATTENDANCE_THRESHOLDS = {
+  DANGER: 75,
+  WARNING: 80,
+  SAFE: 85,
+} as const;
 export const formatPercentage = (
   value: number,
   decimals: number = 1,
@@ -211,7 +215,11 @@ export const calculateEnhancedClassesToAttend = (
   targetPercentage: number = ATTENDANCE_THRESHOLDS.DANGER,
 ): number => {
   if (currentStats.percentage >= targetPercentage) return 0;
-  return projectClassesToAttend(currentStats.totalClasses, currentStats.attendedClasses, targetPercentage);
+  return projectClassesToAttend(
+    currentStats.totalClasses,
+    currentStats.attendedClasses,
+    targetPercentage,
+  );
 };
 
 export const calculateEnhancedClassesCanMiss = (
@@ -223,14 +231,29 @@ export const calculateEnhancedClassesCanMiss = (
   targetPercentage: number = ATTENDANCE_THRESHOLDS.SAFE,
 ): number => {
   if (currentStats.percentage < targetPercentage) return 0;
-  return projectClassesCanMiss(currentStats.totalClasses, currentStats.attendedClasses, targetPercentage);
+  return projectClassesCanMiss(
+    currentStats.totalClasses,
+    currentStats.attendedClasses,
+    targetPercentage,
+  );
 };
 
-export function projectClassesToAttend(total: number, attended: number, target: number = ATTENDANCE_THRESHOLDS.DANGER): number {
-  return Math.max(0, Math.ceil((target * total - attended * 100) / (100 - target)));
+export function projectClassesToAttend(
+  total: number,
+  attended: number,
+  target: number = ATTENDANCE_THRESHOLDS.DANGER,
+): number {
+  return Math.max(
+    0,
+    Math.ceil((target * total - attended * 100) / (100 - target)),
+  );
 }
 
-export function projectClassesCanMiss(total: number, attended: number, target: number = ATTENDANCE_THRESHOLDS.SAFE): number {
+export function projectClassesCanMiss(
+  total: number,
+  attended: number,
+  target: number = ATTENDANCE_THRESHOLDS.SAFE,
+): number {
   return Math.max(0, Math.floor((attended * 100 - target * total) / target));
 }
 

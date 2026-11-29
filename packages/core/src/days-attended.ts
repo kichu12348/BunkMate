@@ -35,7 +35,7 @@ interface HourAttendance extends Course {
 function getHourAttendance(
   hourData: AttendanceRecord | undefined,
   courseData: Map<number, Course>,
-  attendanceTypes: Record<string, AttendanceType>
+  attendanceTypes: Record<string, AttendanceType>,
 ): HourAttendance | null {
   if (hourData?.course && hourData.attendance) {
     const course = courseData.get(hourData.course);
@@ -44,7 +44,7 @@ function getHourAttendance(
       return {
         ...course,
         attendance: normalizeAttendance(
-          attendanceTypes[hourData.attendance.toString()]?.name
+          attendanceTypes[hourData.attendance.toString()]?.name,
         ),
       };
     }
@@ -57,7 +57,7 @@ function getHourAttendance(
 type CourseScheduleEntry = CourseSchedule & { attendance?: string };
 
 export function daysAttended(
-  data: AttendanceApiResponse
+  data: AttendanceApiResponse,
 ): Map<string, CourseScheduleEntry[]> {
   const { studentAttendanceData, courses, attendanceTypes } = data;
 
@@ -72,7 +72,7 @@ export function daysAttended(
   const sessionIds = Object.keys(sessionToHourMap);
 
   const courseData = new Map<number, Course>(
-    Object.values(courses).map((course) => [course.id, course])
+    Object.values(courses).map((course) => [course.id, course]),
   );
 
   const courseSchedule = Object.entries(studentAttendanceData).reduce(
@@ -86,7 +86,7 @@ export function daysAttended(
         const hourAttendance = getHourAttendance(
           hourRecord,
           courseData,
-          attendanceTypes
+          attendanceTypes,
         );
 
         if (hourAttendance) {
@@ -124,7 +124,7 @@ export function daysAttended(
       }
       return acc;
     },
-    new Map<string, CourseScheduleEntry[]>()
+    new Map<string, CourseScheduleEntry[]>(),
   );
 
   // Sort schedules once at the end (no change here)

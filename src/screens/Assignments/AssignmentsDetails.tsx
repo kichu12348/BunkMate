@@ -236,7 +236,11 @@ export const AssignmentsDetailsScreen: React.FC = () => {
                   });
                 })
                 .catch((e: unknown) =>
-                  setError(e instanceof Error ? e.message : "Failed to load assignment"),
+                  setError(
+                    e instanceof Error
+                      ? e.message
+                      : "Failed to load assignment",
+                  ),
                 )
                 .finally(() => setLoading(false));
             }}

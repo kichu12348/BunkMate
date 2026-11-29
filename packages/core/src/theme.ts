@@ -1,4 +1,4 @@
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = "light" | "dark";
 
 export interface ThemeColors {
   background: string;
@@ -27,7 +27,7 @@ const loaderColorsLight = [
   "#059669", // Emerald
   "#f59e0b", // Golden Amber
   "#ef4444", // Vibrant Red
-  "#8b5cf6"  // Violet
+  "#8b5cf6", // Violet
 ];
 
 const loaderColorsDark = [
@@ -38,9 +38,8 @@ const loaderColorsDark = [
   "#10b981", // Fresh Mint Glow
   "#eab308", // Golden Yellow (warmer pop)
   "#f43f5e", // Coral Red (deeper, more neon on dark)
-  "#a855f7"  // Bright Lavender (keeps that soft energy)
+  "#a855f7", // Bright Lavender (keeps that soft energy)
 ];
-
 
 export const lightTheme: ThemeColors = {
   background: "#f8f5f2",
@@ -62,20 +61,20 @@ export const lightTheme: ThemeColors = {
 };
 
 export const darkTheme: ThemeColors = {
-  background: "#0f1117",      // deep navy-charcoal; feels premium, not flat black
-  surface: "#181b24",         // slightly lighter for cards/surfaces, keeps depth
-  text: "#f8f9fa",            // crisp but not pure white
-  textSecondary: "#b0b7c3",   // soft cool tone, matches the light theme’s calm
-  primary: "#6ea8fe",         // brightened version of light mode primary
-  secondary: "#a58cff",       // keeps the lavender tone vibrant on dark
-  accent: "#ff8b3d",          // rich orange pop — killer for CTA/hover
-  error: "#ef5350",           // balanced red that doesn’t glare
-  danger: "#ef5350",          // same tone for consistency
-  warning: "#f4c04e",         // warm golden, readable and natural
-  success: "#3ddc97",         // cool mint-green pop
-  border: "#2a2d36",          // just enough separation without harsh contrast
-  shadow: "#00000090",        // deeper shadow for real depth
-  info: "#6ea8fe",            // same as primary
-  overlay: "#000000B3",       // 70% opacity black for overlays
+  background: "#0f1117", // deep navy-charcoal; feels premium, not flat black
+  surface: "#181b24", // slightly lighter for cards/surfaces, keeps depth
+  text: "#f8f9fa", // crisp but not pure white
+  textSecondary: "#b0b7c3", // soft cool tone, matches the light theme’s calm
+  primary: "#6ea8fe", // brightened version of light mode primary
+  secondary: "#a58cff", // keeps the lavender tone vibrant on dark
+  accent: "#ff8b3d", // rich orange pop — killer for CTA/hover
+  error: "#ef5350", // balanced red that doesn’t glare
+  danger: "#ef5350", // same tone for consistency
+  warning: "#f4c04e", // warm golden, readable and natural
+  success: "#3ddc97", // cool mint-green pop
+  border: "#2a2d36", // just enough separation without harsh contrast
+  shadow: "#00000090", // deeper shadow for real depth
+  info: "#6ea8fe", // same as primary
+  overlay: "#000000B3", // 70% opacity black for overlays
   loaderColors: loaderColorsDark,
 };

@@ -1,5 +1,5 @@
-import { studentApiBase, studentEndpoints } from '@bunkmate/core/student-api';
-import { forumService, ktuService } from '@bunkmate/core/campus';
+import { studentApiBase, studentEndpoints } from "@bunkmate/core/student-api";
+import { forumService, ktuService } from "@bunkmate/core/campus";
 
 export const API_CONFIG = {
   BASE_URL: studentApiBase(process.env.EXPO_PUBLIC_API_URL),
@@ -9,9 +9,9 @@ export const API_CONFIG = {
   RETRY_ATTEMPTS: 3,
 };
 
-export { ATTENDANCE_THRESHOLDS } from '@bunkmate/core/attendance-helpers';
+export { ATTENDANCE_THRESHOLDS } from "@bunkmate/core/attendance-helpers";
 
-export { appConfig as APP_CONFIG } from '@bunkmate/core/app-config';
+export { appConfig as APP_CONFIG } from "@bunkmate/core/app-config";
 
 import { Easing } from "react-native-reanimated";
 

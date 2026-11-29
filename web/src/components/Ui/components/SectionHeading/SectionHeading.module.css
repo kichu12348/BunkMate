@@ -1,0 +1,17 @@
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+  font-size: 1rem;
+  letter-spacing: 0.0125em;
+}
+
+.heading::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}

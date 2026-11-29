@@ -1,0 +1,66 @@
+.header {
+  padding: 16px var(--gutter);
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.header p {
+  margin-top: 4px;
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+}
+
+.headerAction {
+  color: var(--secondary-text);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 12px var(--gutter) 18px;
+}
+
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px dashed transparent;
+  border-radius: 22px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filters button strong {
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.filters button[aria-pressed="true"] {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: transparent;
+}
+
+.filters button[aria-pressed="true"] strong {
+  color: inherit;
+}
+
+.filters button:focus-visible {
+  outline-offset: -3px;
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+  padding: 0 var(--gutter) 24px;
+}

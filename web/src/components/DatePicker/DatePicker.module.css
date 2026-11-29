@@ -1,0 +1,38 @@
+.header {
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekday {
+  text-align: center;
+  color: var(--secondary-text);
+  padding-block: 3px;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.today {
+  border-color: var(--primary);
+}
+
+.cell[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--background);
+  font-weight: 700;
+}

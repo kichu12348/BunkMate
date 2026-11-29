@@ -1,9 +1,9 @@
-export interface ResetOptionsResponse{
-  username:string;
-  options:{
-    emails:string[];
-    mobiles:string[];
-  }
+export interface ResetOptionsResponse {
+  username: string;
+  options: {
+    emails: string[];
+    mobiles: string[];
+  };
 }
 
 export interface LoginRequest {
@@ -33,7 +33,7 @@ export interface User {
 export interface UserProfile {
   first_name: string;
   last_name: string;
-  user:User;
+  user: User;
 }
 
 export interface Course {
@@ -125,7 +125,7 @@ export interface SubjectAttendance {
   attended_classes: number;
   percentage: number;
   last_updated: string;
-  status: 'safe' | 'warning' | 'danger';
+  status: "safe" | "warning" | "danger";
 }
 
 export interface ApiError {
@@ -267,7 +267,7 @@ export interface SurveyStartData {
 
 type AttendanceValue = "Present" | "Absent" | "Late" | "P" | "A" | "L" | string;
 
-export interface CourseSchedule{
+export interface CourseSchedule {
   id: number;
   subject_id: string;
   day: number;
@@ -281,16 +281,15 @@ export interface CourseSchedule{
   attendance?: AttendanceValue | null;
 
   is_conflict: number; // 0 | 1
-  is_user_override: number; // 0 | 1  
+  is_user_override: number; // 0 | 1
   is_entered_by_professor: number; // 0 | 1
   is_entered_by_student: number; // 0 | 1
 
-  created_at?: number | string;             // UNIX timestamp (ms)
-  updated_at?: number | string;             // UNIX timestamp (ms)
+  created_at?: number | string; // UNIX timestamp (ms)
+  updated_at?: number | string; // UNIX timestamp (ms)
   last_teacher_update?: number | null;
   last_user_update?: number | null;
-};
-
+}
 
 export interface Message {
   id: string | number;

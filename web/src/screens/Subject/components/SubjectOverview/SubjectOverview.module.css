@@ -1,0 +1,26 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.card strong {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.card > span:last-child {
+  font-size: 12px;
+  text-align: center;
+  color: var(--secondary-text);
+}

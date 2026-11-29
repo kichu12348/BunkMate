@@ -18,6 +18,7 @@
     "@tensorflow/tfjs-backend-cpu": "4.22.0",
     "@tensorflow/tfjs-core": "4.22.0",
     "@tesseract.js-data/eng": "1.0.0",
+    "hono": "^4.13.23",
     "htmlparser2": "10",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",

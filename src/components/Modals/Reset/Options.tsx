@@ -34,7 +34,7 @@ export const OptionsModal: React.FC<OptionsModalProps> = ({
 
   const [isLoading, setIsLoading] = useState(false);
   const [resetOptions, setResetOptions] = useState<ResetOptionsResponse | null>(
-    null
+    null,
   );
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export const OptionsModal: React.FC<OptionsModalProps> = ({
     setIsLoading(true);
     try {
       const options = await authService.GetResetPasswordOptions(
-        username.trim()
+        username.trim(),
       );
       setResetOptions(options);
     } catch (error: unknown) {

@@ -55,7 +55,7 @@ export default function Switch({
     backgroundColor: interpolateColor(
       progress.value,
       [0, 1],
-      [thumbDisabledColor, thumbEnabledColor]
+      [thumbDisabledColor, thumbEnabledColor],
     ),
   }));
 
@@ -63,7 +63,7 @@ export default function Switch({
     backgroundColor: interpolateColor(
       progress.value,
       [0, 1],
-      [trackDisabledColor, trackEnabledColor]
+      [trackDisabledColor, trackEnabledColor],
     ),
   }));
 

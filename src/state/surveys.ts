@@ -109,7 +109,7 @@ export const useSurveysStore = create<SurveysState>()((set, get) => ({
             ...survey,
             pivot: { ...survey.pivot, end_at: new Date().toISOString() },
           }
-        : survey
+        : survey,
     );
 
     set({ surveys: updatedSurveys });

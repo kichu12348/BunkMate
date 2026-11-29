@@ -1,0 +1,90 @@
+.section {
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  font-size: 15px;
+  letter-spacing: 0.8px;
+}
+
+.sectionIcon {
+  color: var(--primary);
+}
+
+.card {
+  overflow: hidden;
+  margin: 0 20px 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 0;
+  text-align: start;
+  background: transparent;
+  color: var(--text);
+}
+
+.card > .item + .item,
+.card > div + div > .item,
+.card > div > .item + .item {
+  border-top: 1px solid color-mix(in srgb, var(--border) 14%, transparent);
+}
+
+.itemIcon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--tone, var(--primary));
+  background: color-mix(
+    in srgb,
+    var(--tone, var(--primary)) 7%,
+    var(--surface)
+  );
+}
+
+.itemText {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+
+.itemText strong {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  color: var(--tone, var(--text));
+}
+
+.brand {
+  font:
+    400 17px Fredoka,
+    system-ui,
+    sans-serif;
+  letter-spacing: 1px;
+}
+
+.itemText > span {
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.itemEnd {
+  color: var(--secondary-text);
+}

@@ -1,0 +1,10 @@
+.detailIcon {
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+  color: var(--tone);
+}

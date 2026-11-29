@@ -1,4 +1,7 @@
-import { studentRequests, type StudentFeedbackAnswer } from "@bunkmate/core/student-api";
+import {
+  studentRequests,
+  type StudentFeedbackAnswer,
+} from "@bunkmate/core/student-api";
 import axios, { AxiosInstance } from "axios";
 import { API_CONFIG } from "../constants/config";
 import { kvHelper } from "../kv/kvStore";
@@ -149,7 +152,9 @@ class SurveysService {
 
   async fetchSurveys(): Promise<SurveyApiResponse> {
     try {
-      const response = await this.api.request<SurveyApiResponse>(studentRequests.surveys());
+      const response = await this.api.request<SurveyApiResponse>(
+        studentRequests.surveys(),
+      );
       return response.data;
     } catch (error) {
       console.error("Error fetching surveys:", error);
@@ -169,7 +174,9 @@ class SurveysService {
 
   async startSurvey(surveyId: number): Promise<any> {
     try {
-      const response = await this.api.request(studentRequests.startSurvey(surveyId));
+      const response = await this.api.request(
+        studentRequests.startSurvey(surveyId),
+      );
       return response.data;
     } catch (error) {
       console.error("Error starting survey:", error);
@@ -191,7 +198,9 @@ class SurveysService {
 
   async getSurveyDetails(surveyId: number): Promise<any> {
     try {
-      const response = await this.api.request(studentRequests.genericSurvey(surveyId));
+      const response = await this.api.request(
+        studentRequests.genericSurvey(surveyId),
+      );
       return response.data;
     } catch (error) {
       console.error("Error fetching survey details:", error);

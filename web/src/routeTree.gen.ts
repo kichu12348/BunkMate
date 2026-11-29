@@ -8,310 +8,310 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountsRouteImport } from './routes/accounts'
-import { Route as AlertsRouteImport } from './routes/alerts'
-import { Route as DutyLeaveRouteImport } from './routes/duty-leave'
-import { Route as ForumRouteImport } from './routes/forum'
-import { Route as KtuRouteImport } from './routes/ktu'
-import { Route as ReportRouteImport } from './routes/report'
-import { Route as SeatsRouteImport } from './routes/seats'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as SurveysRouteImport } from './routes/surveys'
-import { Route as AssignmentAssignmentIdRouteImport } from './routes/assignment.$assignmentId'
-import { Route as AssignmentsSubjectIdRouteImport } from './routes/assignments.$subjectId'
-import { Route as SubjectsSubjectIdRouteImport } from './routes/subjects.$subjectId'
-import { Route as SurveysSurveyIdRouteImport } from './routes/surveys_.$surveyId'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as IndexRouteImport } from "./routes/index";
+import { Route as AccountsRouteImport } from "./routes/accounts";
+import { Route as AlertsRouteImport } from "./routes/alerts";
+import { Route as DutyLeaveRouteImport } from "./routes/duty-leave";
+import { Route as ForumRouteImport } from "./routes/forum";
+import { Route as KtuRouteImport } from "./routes/ktu";
+import { Route as ReportRouteImport } from "./routes/report";
+import { Route as SeatsRouteImport } from "./routes/seats";
+import { Route as SettingsRouteImport } from "./routes/settings";
+import { Route as SurveysRouteImport } from "./routes/surveys";
+import { Route as AssignmentAssignmentIdRouteImport } from "./routes/assignment.$assignmentId";
+import { Route as AssignmentsSubjectIdRouteImport } from "./routes/assignments.$subjectId";
+import { Route as SubjectsSubjectIdRouteImport } from "./routes/subjects.$subjectId";
+import { Route as SurveysSurveyIdRouteImport } from "./routes/surveys_.$surveyId";
 
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AccountsRoute = AccountsRouteImport.update({
-  id: '/accounts',
-  path: '/accounts',
+  id: "/accounts",
+  path: "/accounts",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AlertsRoute = AlertsRouteImport.update({
-  id: '/alerts',
-  path: '/alerts',
+  id: "/alerts",
+  path: "/alerts",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DutyLeaveRoute = DutyLeaveRouteImport.update({
-  id: '/duty-leave',
-  path: '/duty-leave',
+  id: "/duty-leave",
+  path: "/duty-leave",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ForumRoute = ForumRouteImport.update({
-  id: '/forum',
-  path: '/forum',
+  id: "/forum",
+  path: "/forum",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const KtuRoute = KtuRouteImport.update({
-  id: '/ktu',
-  path: '/ktu',
+  id: "/ktu",
+  path: "/ktu",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ReportRoute = ReportRouteImport.update({
-  id: '/report',
-  path: '/report',
+  id: "/report",
+  path: "/report",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SeatsRoute = SeatsRouteImport.update({
-  id: '/seats',
-  path: '/seats',
+  id: "/seats",
+  path: "/seats",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+  id: "/settings",
+  path: "/settings",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SurveysRoute = SurveysRouteImport.update({
-  id: '/surveys',
-  path: '/surveys',
+  id: "/surveys",
+  path: "/surveys",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AssignmentAssignmentIdRoute = AssignmentAssignmentIdRouteImport.update({
-  id: '/assignment/$assignmentId',
-  path: '/assignment/$assignmentId',
+  id: "/assignment/$assignmentId",
+  path: "/assignment/$assignmentId",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AssignmentsSubjectIdRoute = AssignmentsSubjectIdRouteImport.update({
-  id: '/assignments/$subjectId',
-  path: '/assignments/$subjectId',
+  id: "/assignments/$subjectId",
+  path: "/assignments/$subjectId",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SubjectsSubjectIdRoute = SubjectsSubjectIdRouteImport.update({
-  id: '/subjects/$subjectId',
-  path: '/subjects/$subjectId',
+  id: "/subjects/$subjectId",
+  path: "/subjects/$subjectId",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SurveysSurveyIdRoute = SurveysSurveyIdRouteImport.update({
-  id: '/surveys_/$surveyId',
-  path: '/surveys/$surveyId',
+  id: "/surveys_/$surveyId",
+  path: "/surveys/$surveyId",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/alerts': typeof AlertsRoute
-  '/duty-leave': typeof DutyLeaveRoute
-  '/forum': typeof ForumRoute
-  '/ktu': typeof KtuRoute
-  '/report': typeof ReportRoute
-  '/seats': typeof SeatsRoute
-  '/settings': typeof SettingsRoute
-  '/surveys': typeof SurveysRoute
-  '/assignment/$assignmentId': typeof AssignmentAssignmentIdRoute
-  '/assignments/$subjectId': typeof AssignmentsSubjectIdRoute
-  '/subjects/$subjectId': typeof SubjectsSubjectIdRoute
-  '/surveys/$surveyId': typeof SurveysSurveyIdRoute
+  "/": typeof IndexRoute;
+  "/accounts": typeof AccountsRoute;
+  "/alerts": typeof AlertsRoute;
+  "/duty-leave": typeof DutyLeaveRoute;
+  "/forum": typeof ForumRoute;
+  "/ktu": typeof KtuRoute;
+  "/report": typeof ReportRoute;
+  "/seats": typeof SeatsRoute;
+  "/settings": typeof SettingsRoute;
+  "/surveys": typeof SurveysRoute;
+  "/assignment/$assignmentId": typeof AssignmentAssignmentIdRoute;
+  "/assignments/$subjectId": typeof AssignmentsSubjectIdRoute;
+  "/subjects/$subjectId": typeof SubjectsSubjectIdRoute;
+  "/surveys/$surveyId": typeof SurveysSurveyIdRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/alerts': typeof AlertsRoute
-  '/duty-leave': typeof DutyLeaveRoute
-  '/forum': typeof ForumRoute
-  '/ktu': typeof KtuRoute
-  '/report': typeof ReportRoute
-  '/seats': typeof SeatsRoute
-  '/settings': typeof SettingsRoute
-  '/surveys': typeof SurveysRoute
-  '/assignment/$assignmentId': typeof AssignmentAssignmentIdRoute
-  '/assignments/$subjectId': typeof AssignmentsSubjectIdRoute
-  '/subjects/$subjectId': typeof SubjectsSubjectIdRoute
-  '/surveys/$surveyId': typeof SurveysSurveyIdRoute
+  "/": typeof IndexRoute;
+  "/accounts": typeof AccountsRoute;
+  "/alerts": typeof AlertsRoute;
+  "/duty-leave": typeof DutyLeaveRoute;
+  "/forum": typeof ForumRoute;
+  "/ktu": typeof KtuRoute;
+  "/report": typeof ReportRoute;
+  "/seats": typeof SeatsRoute;
+  "/settings": typeof SettingsRoute;
+  "/surveys": typeof SurveysRoute;
+  "/assignment/$assignmentId": typeof AssignmentAssignmentIdRoute;
+  "/assignments/$subjectId": typeof AssignmentsSubjectIdRoute;
+  "/subjects/$subjectId": typeof SubjectsSubjectIdRoute;
+  "/surveys/$surveyId": typeof SurveysSurveyIdRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/alerts': typeof AlertsRoute
-  '/duty-leave': typeof DutyLeaveRoute
-  '/forum': typeof ForumRoute
-  '/ktu': typeof KtuRoute
-  '/report': typeof ReportRoute
-  '/seats': typeof SeatsRoute
-  '/settings': typeof SettingsRoute
-  '/surveys': typeof SurveysRoute
-  '/assignment/$assignmentId': typeof AssignmentAssignmentIdRoute
-  '/assignments/$subjectId': typeof AssignmentsSubjectIdRoute
-  '/subjects/$subjectId': typeof SubjectsSubjectIdRoute
-  '/surveys_/$surveyId': typeof SurveysSurveyIdRoute
+  __root__: typeof rootRouteImport;
+  "/": typeof IndexRoute;
+  "/accounts": typeof AccountsRoute;
+  "/alerts": typeof AlertsRoute;
+  "/duty-leave": typeof DutyLeaveRoute;
+  "/forum": typeof ForumRoute;
+  "/ktu": typeof KtuRoute;
+  "/report": typeof ReportRoute;
+  "/seats": typeof SeatsRoute;
+  "/settings": typeof SettingsRoute;
+  "/surveys": typeof SurveysRoute;
+  "/assignment/$assignmentId": typeof AssignmentAssignmentIdRoute;
+  "/assignments/$subjectId": typeof AssignmentsSubjectIdRoute;
+  "/subjects/$subjectId": typeof SubjectsSubjectIdRoute;
+  "/surveys_/$surveyId": typeof SurveysSurveyIdRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/accounts'
-    | '/alerts'
-    | '/duty-leave'
-    | '/forum'
-    | '/ktu'
-    | '/report'
-    | '/seats'
-    | '/settings'
-    | '/surveys'
-    | '/assignment/$assignmentId'
-    | '/assignments/$subjectId'
-    | '/subjects/$subjectId'
-    | '/surveys/$surveyId'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/accounts"
+    | "/alerts"
+    | "/duty-leave"
+    | "/forum"
+    | "/ktu"
+    | "/report"
+    | "/seats"
+    | "/settings"
+    | "/surveys"
+    | "/assignment/$assignmentId"
+    | "/assignments/$subjectId"
+    | "/subjects/$subjectId"
+    | "/surveys/$surveyId";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/'
-    | '/accounts'
-    | '/alerts'
-    | '/duty-leave'
-    | '/forum'
-    | '/ktu'
-    | '/report'
-    | '/seats'
-    | '/settings'
-    | '/surveys'
-    | '/assignment/$assignmentId'
-    | '/assignments/$subjectId'
-    | '/subjects/$subjectId'
-    | '/surveys/$surveyId'
+    | "/"
+    | "/accounts"
+    | "/alerts"
+    | "/duty-leave"
+    | "/forum"
+    | "/ktu"
+    | "/report"
+    | "/seats"
+    | "/settings"
+    | "/surveys"
+    | "/assignment/$assignmentId"
+    | "/assignments/$subjectId"
+    | "/subjects/$subjectId"
+    | "/surveys/$surveyId";
   id:
-    | '__root__'
-    | '/'
-    | '/accounts'
-    | '/alerts'
-    | '/duty-leave'
-    | '/forum'
-    | '/ktu'
-    | '/report'
-    | '/seats'
-    | '/settings'
-    | '/surveys'
-    | '/assignment/$assignmentId'
-    | '/assignments/$subjectId'
-    | '/subjects/$subjectId'
-    | '/surveys_/$surveyId'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/"
+    | "/accounts"
+    | "/alerts"
+    | "/duty-leave"
+    | "/forum"
+    | "/ktu"
+    | "/report"
+    | "/seats"
+    | "/settings"
+    | "/surveys"
+    | "/assignment/$assignmentId"
+    | "/assignments/$subjectId"
+    | "/subjects/$subjectId"
+    | "/surveys_/$surveyId";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AccountsRoute: typeof AccountsRoute
-  AlertsRoute: typeof AlertsRoute
-  DutyLeaveRoute: typeof DutyLeaveRoute
-  ForumRoute: typeof ForumRoute
-  KtuRoute: typeof KtuRoute
-  ReportRoute: typeof ReportRoute
-  SeatsRoute: typeof SeatsRoute
-  SettingsRoute: typeof SettingsRoute
-  SurveysRoute: typeof SurveysRoute
-  AssignmentAssignmentIdRoute: typeof AssignmentAssignmentIdRoute
-  AssignmentsSubjectIdRoute: typeof AssignmentsSubjectIdRoute
-  SubjectsSubjectIdRoute: typeof SubjectsSubjectIdRoute
-  SurveysSurveyIdRoute: typeof SurveysSurveyIdRoute
+  IndexRoute: typeof IndexRoute;
+  AccountsRoute: typeof AccountsRoute;
+  AlertsRoute: typeof AlertsRoute;
+  DutyLeaveRoute: typeof DutyLeaveRoute;
+  ForumRoute: typeof ForumRoute;
+  KtuRoute: typeof KtuRoute;
+  ReportRoute: typeof ReportRoute;
+  SeatsRoute: typeof SeatsRoute;
+  SettingsRoute: typeof SettingsRoute;
+  SurveysRoute: typeof SurveysRoute;
+  AssignmentAssignmentIdRoute: typeof AssignmentAssignmentIdRoute;
+  AssignmentsSubjectIdRoute: typeof AssignmentsSubjectIdRoute;
+  SubjectsSubjectIdRoute: typeof SubjectsSubjectIdRoute;
+  SurveysSurveyIdRoute: typeof SurveysSurveyIdRoute;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/accounts': {
-      id: '/accounts'
-      path: '/accounts'
-      fullPath: '/accounts'
-      preLoaderRoute: typeof AccountsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/alerts': {
-      id: '/alerts'
-      path: '/alerts'
-      fullPath: '/alerts'
-      preLoaderRoute: typeof AlertsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/duty-leave': {
-      id: '/duty-leave'
-      path: '/duty-leave'
-      fullPath: '/duty-leave'
-      preLoaderRoute: typeof DutyLeaveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forum': {
-      id: '/forum'
-      path: '/forum'
-      fullPath: '/forum'
-      preLoaderRoute: typeof ForumRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ktu': {
-      id: '/ktu'
-      path: '/ktu'
-      fullPath: '/ktu'
-      preLoaderRoute: typeof KtuRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/report': {
-      id: '/report'
-      path: '/report'
-      fullPath: '/report'
-      preLoaderRoute: typeof ReportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seats': {
-      id: '/seats'
-      path: '/seats'
-      fullPath: '/seats'
-      preLoaderRoute: typeof SeatsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/surveys': {
-      id: '/surveys'
-      path: '/surveys'
-      fullPath: '/surveys'
-      preLoaderRoute: typeof SurveysRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/assignment/$assignmentId': {
-      id: '/assignment/$assignmentId'
-      path: '/assignment/$assignmentId'
-      fullPath: '/assignment/$assignmentId'
-      preLoaderRoute: typeof AssignmentAssignmentIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/assignments/$subjectId': {
-      id: '/assignments/$subjectId'
-      path: '/assignments/$subjectId'
-      fullPath: '/assignments/$subjectId'
-      preLoaderRoute: typeof AssignmentsSubjectIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/subjects/$subjectId': {
-      id: '/subjects/$subjectId'
-      path: '/subjects/$subjectId'
-      fullPath: '/subjects/$subjectId'
-      preLoaderRoute: typeof SubjectsSubjectIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/surveys_/$surveyId': {
-      id: '/surveys_/$surveyId'
-      path: '/surveys/$surveyId'
-      fullPath: '/surveys/$surveyId'
-      preLoaderRoute: typeof SurveysSurveyIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+    "/": {
+      id: "/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/accounts": {
+      id: "/accounts";
+      path: "/accounts";
+      fullPath: "/accounts";
+      preLoaderRoute: typeof AccountsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/alerts": {
+      id: "/alerts";
+      path: "/alerts";
+      fullPath: "/alerts";
+      preLoaderRoute: typeof AlertsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/duty-leave": {
+      id: "/duty-leave";
+      path: "/duty-leave";
+      fullPath: "/duty-leave";
+      preLoaderRoute: typeof DutyLeaveRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/forum": {
+      id: "/forum";
+      path: "/forum";
+      fullPath: "/forum";
+      preLoaderRoute: typeof ForumRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/ktu": {
+      id: "/ktu";
+      path: "/ktu";
+      fullPath: "/ktu";
+      preLoaderRoute: typeof KtuRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/report": {
+      id: "/report";
+      path: "/report";
+      fullPath: "/report";
+      preLoaderRoute: typeof ReportRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/seats": {
+      id: "/seats";
+      path: "/seats";
+      fullPath: "/seats";
+      preLoaderRoute: typeof SeatsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/settings": {
+      id: "/settings";
+      path: "/settings";
+      fullPath: "/settings";
+      preLoaderRoute: typeof SettingsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/surveys": {
+      id: "/surveys";
+      path: "/surveys";
+      fullPath: "/surveys";
+      preLoaderRoute: typeof SurveysRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/assignment/$assignmentId": {
+      id: "/assignment/$assignmentId";
+      path: "/assignment/$assignmentId";
+      fullPath: "/assignment/$assignmentId";
+      preLoaderRoute: typeof AssignmentAssignmentIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/assignments/$subjectId": {
+      id: "/assignments/$subjectId";
+      path: "/assignments/$subjectId";
+      fullPath: "/assignments/$subjectId";
+      preLoaderRoute: typeof AssignmentsSubjectIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/subjects/$subjectId": {
+      id: "/subjects/$subjectId";
+      path: "/subjects/$subjectId";
+      fullPath: "/subjects/$subjectId";
+      preLoaderRoute: typeof SubjectsSubjectIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/surveys_/$surveyId": {
+      id: "/surveys_/$surveyId";
+      path: "/surveys/$surveyId";
+      fullPath: "/surveys/$surveyId";
+      preLoaderRoute: typeof SurveysSurveyIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
@@ -330,17 +330,17 @@ const rootRouteChildren: RootRouteChildren = {
   AssignmentsSubjectIdRoute: AssignmentsSubjectIdRoute,
   SubjectsSubjectIdRoute: SubjectsSubjectIdRoute,
   SurveysSurveyIdRoute: SurveysSurveyIdRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
+import type { getRouter } from "./router.tsx";
+import type { startInstance } from "./start.ts";
+declare module "@tanstack/react-start" {
   interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+    ssr: true;
+    router: Awaited<ReturnType<typeof getRouter>>;
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>;
   }
 }

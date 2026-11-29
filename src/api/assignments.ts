@@ -3,7 +3,12 @@ import { API_CONFIG } from "../constants/config";
 import axios, { AxiosInstance } from "axios";
 import { kvHelper } from "../kv/kvStore";
 import { ApiError } from "../types/api";
-import { Answer, Question, QuestionGroup, SubjectAssignments } from "../types/assignments";
+import {
+  Answer,
+  Question,
+  QuestionGroup,
+  SubjectAssignments,
+} from "../types/assignments";
 
 class AssignmentsAPI {
   private api: AxiosInstance;
@@ -22,7 +27,7 @@ class AssignmentsAPI {
         }
         return config;
       },
-      (error) => Promise.reject(this.handleApiError(error))
+      (error) => Promise.reject(this.handleApiError(error)),
     );
   }
 
@@ -44,7 +49,9 @@ class AssignmentsAPI {
 
   async getAssignments(): Promise<SubjectAssignments[]> {
     try {
-      const response = await this.api.request<SubjectAssignments[]>(studentRequests.assignments());
+      const response = await this.api.request<SubjectAssignments[]>(
+        studentRequests.assignments(),
+      );
       return response.data;
     } catch (error) {
       throw this.handleApiError(error);

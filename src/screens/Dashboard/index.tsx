@@ -125,7 +125,8 @@ export const Dashboard: React.FC = () => {
     } catch (e: unknown) {
       showToast({
         title: "Error",
-        message: e instanceof Error ? e.message : "Failed to update academic year.",
+        message:
+          e instanceof Error ? e.message : "Failed to update academic year.",
         buttons: [{ text: "OK", style: "destructive" }],
       });
     }
@@ -216,7 +217,8 @@ export const Dashboard: React.FC = () => {
     } catch (error: unknown) {
       showToast({
         title: "Error",
-        message: error instanceof Error ? error.message : "Failed to refresh data",
+        message:
+          error instanceof Error ? error.message : "Failed to refresh data",
         buttons: [{ text: "OK", style: "destructive" }],
       });
     } finally {

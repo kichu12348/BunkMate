@@ -30,7 +30,7 @@ class AuthService {
         }
         return config;
       },
-      (error) => Promise.reject(error)
+      (error) => Promise.reject(error),
     );
 
     // Add response interceptor for error handling
@@ -41,7 +41,7 @@ class AuthService {
           kvHelper.clearAuthToken();
         }
         return Promise.reject(this.handleApiError(error));
-      }
+      },
     );
   }
 
@@ -63,7 +63,9 @@ class AuthService {
 
   async lookupUsername(username: string): Promise<{ users: string[] }> {
     try {
-      const response = await this.api.request<{ users: string[] }>(studentRequests.lookup(username));
+      const response = await this.api.request<{ users: string[] }>(
+        studentRequests.lookup(username),
+      );
 
       return response.data;
     } catch (error) {
@@ -73,7 +75,9 @@ class AuthService {
 
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     try {
-      const response = await this.api.request<LoginResponse>(studentRequests.login(credentials));
+      const response = await this.api.request<LoginResponse>(
+        studentRequests.login(credentials),
+      );
 
       // Store the token
       kvHelper.setAuthToken(response.data.access_token);
@@ -86,7 +90,9 @@ class AuthService {
 
   async getCurrentUser(): Promise<UserProfile> {
     try {
-      const response = await this.api.request<UserProfile>(studentRequests.profile());
+      const response = await this.api.request<UserProfile>(
+        studentRequests.profile(),
+      );
 
       return response.data;
     } catch (error) {
@@ -132,10 +138,12 @@ class AuthService {
   }
 
   async GetResetPasswordOptions(
-    username: string
+    username: string,
   ): Promise<ResetOptionsResponse> {
     try {
-      const res = await this.api.request<ResetOptionsResponse>(studentRequests.resetOptions(username));
+      const res = await this.api.request<ResetOptionsResponse>(
+        studentRequests.resetOptions(username),
+      );
       return res.data;
     } catch (error) {
       throw this.handleApiError(error);
@@ -144,7 +152,7 @@ class AuthService {
 
   async RequestPasswordReset(
     username: string,
-    option: "mail" | "sms"
+    option: "mail" | "sms",
   ): Promise<void> {
     try {
       await this.api.request(studentRequests.requestReset(username, option));
@@ -156,10 +164,12 @@ class AuthService {
   async VerifyPasswordReset(
     username: string,
     otp: string,
-    password: string
+    password: string,
   ): Promise<void> {
     try {
-      await this.api.request(studentRequests.verifyReset(username, otp, password));
+      await this.api.request(
+        studentRequests.verifyReset(username, otp, password),
+      );
     } catch (error) {
       throw this.handleApiError(error);
     }

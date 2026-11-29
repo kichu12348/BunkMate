@@ -1,0 +1,21 @@
+.header {
+  padding: 16px 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+}
+
+.backButton {
+  min-width: 24px;
+}
+
+.header p {
+  margin: 4px 0 12px;
+  color: var(--secondary-text);
+  font-size: 12px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

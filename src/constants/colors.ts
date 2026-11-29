@@ -1,1 +1,1 @@
-export { darkTheme, lightTheme } from '@bunkmate/core/theme'
+export { darkTheme, lightTheme } from "@bunkmate/core/theme";

@@ -1,0 +1,82 @@
+.secondary {
+  --tone: var(--secondary);
+}
+.accent {
+  --tone: var(--primary);
+}
+.safe {
+  --tone: var(--success);
+}
+.warning {
+  --tone: var(--warning);
+}
+.danger {
+  --tone: var(--error);
+}
+.statusText {
+  color: var(--tone, var(--text));
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stack {
+  display: grid;
+  gap: 14px;
+}
+.stack :where(label) {
+  display: grid;
+  gap: 6px;
+  color: var(--secondary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.stack :where(input:not([type="file"]), select, textarea) {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: max(16px, 1rem);
+  color: var(--text);
+  background: var(--background);
+}
+.stack :where(input[type="file"]) {
+  max-width: 100%;
+  font-size: 16px;
+}
+
+.muted {
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+}
+.alignRight {
+  justify-self: end;
+}
+.screenBody {
+  padding: 0 var(--gutter) 22px;
+}
+.surface {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 4px var(--shadow);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+@media print {
+  .surface {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}

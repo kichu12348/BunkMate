@@ -1,1 +1,1 @@
-export * from '@bunkmate/core/days-attended'
+export * from "@bunkmate/core/days-attended";

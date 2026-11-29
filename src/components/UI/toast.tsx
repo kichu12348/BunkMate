@@ -1,6 +1,6 @@
 import React from "react";
 import { useToastStore } from "../../state/toast";
-import { Modal, StyleSheet, View,TouchableOpacity } from "react-native";
+import { Modal, StyleSheet, View, TouchableOpacity } from "react-native";
 import type { ToastButton } from "../../types/toast";
 import { useThemedStyles } from "../../hooks/useTheme";
 import { ThemeColors } from "../../types/theme";
@@ -63,7 +63,7 @@ export default function Toast() {
                 </TouchableOpacity>
               ))}
             </View>
-          ):(
+          ) : (
             <View style={styles.buttonContainer}>
               <TouchableOpacity
                 style={styles.button}
@@ -145,11 +145,11 @@ const createStyles = (colors: ThemeColors) =>
       color: colors.error,
     },
     cancelButton: {
-        borderColor: colors.textSecondary,
-        borderWidth: 1,
-        borderStyle: "dashed",
+      borderColor: colors.textSecondary,
+      borderWidth: 1,
+      borderStyle: "dashed",
     },
     cancelButtonText: {
-        color: colors.textSecondary,
+      color: colors.textSecondary,
     },
   });

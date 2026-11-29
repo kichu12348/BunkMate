@@ -1,0 +1,40 @@
+.header {
+  padding: 18px var(--gutter);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.header h1 {
+  flex: 1;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.disconnect {
+  background: color-mix(in srgb, var(--error) 7%, var(--background));
+  color: var(--error);
+  border-radius: 12px;
+}
+
+.loginScreen {
+  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 100px);
+  align-content: center;
+}
+
+.sectionTitle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 4px;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+}
+
+.sectionIcon {
+  color: var(--primary);
+}

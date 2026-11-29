@@ -1,1 +1,1 @@
-export type * from '@bunkmate/core/api-types'
+export type * from "@bunkmate/core/api-types";

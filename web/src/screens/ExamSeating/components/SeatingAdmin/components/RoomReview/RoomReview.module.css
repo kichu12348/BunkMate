@@ -1,0 +1,90 @@
+.room > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 28px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.room > summary::after {
+  content: "+";
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
+.room[open] > summary::after {
+  content: "−";
+}
+
+.room[open] > summary {
+  margin-bottom: 12px;
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rosters {
+  display: grid;
+  gap: 12px;
+  padding: 10px;
+  margin: 0;
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.rosters legend {
+  font-weight: 650;
+  padding: 0 5px;
+}
+
+.roster {
+  padding-block: 4px 8px;
+}
+
+.roster + .roster {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.layout summary {
+  cursor: pointer;
+  padding-block: 8px;
+  color: var(--primary);
+}
+
+.check {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  min-height: 38px;
+}
+
+.check input[type="checkbox"] {
+  flex: none;
+  margin: 3px 0 0;
+  width: 17px;
+  min-height: 17px;
+  accent-color: var(--primary);
+}
+
+.errors {
+  margin: 0;
+  padding: 9px 12px 9px 30px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--warning) 10%, var(--surface));
+  color: var(--text);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
