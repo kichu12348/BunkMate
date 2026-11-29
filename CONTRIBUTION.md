@@ -106,20 +106,14 @@ cd BunkMate
 ## Install Dependencies
 
 ```bash
-npm install
-```
-
-or
-
-```bash
-yarn install
+bun install --frozen-lockfile
 ```
 
 ---
 
 ## Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env.local` file in the project root.
 
 ```env
 EXPO_PUBLIC_API_URL=

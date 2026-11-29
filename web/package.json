@@ -1,0 +1,40 @@
+{
+  "name": "@bunkmate/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "cf": "cf",
+    "deploy": "cf deploy"
+  },
+  "dependencies": {
+    "@bunkmate/core": "workspace:*",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-start": "1.169.7",
+    "@tensorflow/tfjs-backend-cpu": "4.22.0",
+    "@tensorflow/tfjs-core": "4.22.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "htmlparser2": "10",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0",
+    "wasm-feature-detect": "1.8.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-beta.v.11",
+    "@cloudflare/workers-types": "5.20261104.1",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "cf": "1.0.0-beta.27",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@bunkmate/core",
+  "version": "0.0.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    "./app-config": "./src/app-config.ts",
+    "./api-types": "./src/api-types.ts",
+    "./attendance": "./src/attendance.ts",
+    "./attendance-helpers": "./src/attendance-helpers.ts",
+    "./attendance-types": "./src/attendance-types.ts",
+    "./campus": "./src/campus.ts",
+    "./days-attended": "./src/days-attended.ts",
+    "./duty-leave": "./src/duty-leave.ts",
+    "./student-api": "./src/student-api.ts",
+    "./theme": "./src/theme.ts",
+    "./theme-store": "./src/theme-store.ts"
+  },
+  "dependencies": {
+    "zustand": "^5.0.6"
+  }
+}

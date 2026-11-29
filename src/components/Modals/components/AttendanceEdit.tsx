@@ -53,7 +53,7 @@ const AttendanceEditModal: React.FC<{
   } = useAttendanceStore();
   const [isLoading, setIsLoading] = useState(false);
   const [isConflictModalVisible, setIsConflictModalVisible] = useState(false);
-  const timeOutRef = React.useRef<number | null>(null);
+  const timeOutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const isMountedRef = React.useRef(true);
 
   React.useEffect(() => {

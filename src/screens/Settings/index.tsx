@@ -73,7 +73,7 @@ interface SettingsScreenProps {
 }
 
 function debounced(func: Function, delay: number) {
-  let timeoutId: number | undefined;
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
   return (...args: unknown[]) => {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => func(...args), delay);

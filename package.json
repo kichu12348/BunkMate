@@ -8,9 +8,16 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "upd": "eas update --channel production"
+    "upd": "eas update --channel production",
+    "web": "bun run --cwd web dev",
+    "web:build": "bun run --cwd web build",
+    "web:preview": "bun run --cwd web preview",
+    "web:check": "bun run --cwd web typecheck",
+    "web:test": "bun run --cwd web test",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@bunkmate/core": "workspace:*",
     "@expo/vector-icons": "^15.0.2",
     "@react-navigation/bottom-tabs": "^7.4.2",
     "@react-navigation/native": "^7.1.14",
@@ -46,5 +53,10 @@
     "@types/react": "^19.1.12",
     "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "packageManager": "bun@1.4.3",
+  "workspaces": [
+    "web",
+    "packages/*"
+  ]
 }

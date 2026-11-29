@@ -1,3 +1,4 @@
+import { studentRequests, type StudentFeedbackAnswer } from "@bunkmate/core/student-api";
 import axios, { AxiosInstance } from "axios";
 import { API_CONFIG } from "../constants/config";
 import { kvHelper } from "../kv/kvStore";
@@ -110,14 +111,6 @@ export interface Survey {
   usersubgroup: UserSubgroup | null;
 }
 
-interface StudentFeedbackSurveyAnswer {
-  course_id: number | null;
-  teacher_id: number | null;
-  survey_question_id: number;
-  survey_choice_id: number | null;
-  answer: "" | string;
-}
-
 type SurveyApiResponse = Survey[];
 
 class SurveysService {
@@ -156,7 +149,7 @@ class SurveysService {
 
   async fetchSurveys(): Promise<SurveyApiResponse> {
     try {
-      const response = await this.api.get(API_CONFIG.ENDPOINTS.SURVEY.GET);
+      const response = await this.api.request<SurveyApiResponse>(studentRequests.surveys());
       return response.data;
     } catch (error) {
       console.error("Error fetching surveys:", error);
@@ -166,9 +159,7 @@ class SurveysService {
 
   async getSurveyDetail(surveyId: number): Promise<any> {
     try {
-      const response = await this.api.get(
-        `${API_CONFIG.ENDPOINTS.SURVEY.GET}/${surveyId}`,
-      );
+      const response = await this.api.request(studentRequests.survey(surveyId));
       return response.data;
     } catch (error) {
       console.error("Error fetching survey detail:", error);
@@ -178,9 +169,7 @@ class SurveysService {
 
   async startSurvey(surveyId: number): Promise<any> {
     try {
-      const response = await this.api.get(
-        `${API_CONFIG.ENDPOINTS.SURVEY.GET}/${surveyId}/start`,
-      );
+      const response = await this.api.request(studentRequests.startSurvey(surveyId));
       return response.data;
     } catch (error) {
       console.error("Error starting survey:", error);
@@ -190,13 +179,10 @@ class SurveysService {
 
   async submitSurvey(
     surveyId: number,
-    responses: StudentFeedbackSurveyAnswer[],
+    responses: StudentFeedbackAnswer[],
   ): Promise<void> {
     try {
-      await this.api.post(
-        `${API_CONFIG.ENDPOINTS.SURVEY.GET}/${surveyId}/studfbsurveyanswer`,
-        { studfbsurveyanswers: responses },
-      );
+      await this.api.request(studentRequests.submitSurvey(surveyId, responses));
     } catch (error) {
       console.error("Error submitting survey:", error);
       throw error;
@@ -205,7 +191,7 @@ class SurveysService {
 
   async getSurveyDetails(surveyId: number): Promise<any> {
     try {
-      const response = await this.api.get(`/surveys/${surveyId}`);
+      const response = await this.api.request(studentRequests.genericSurvey(surveyId));
       return response.data;
     } catch (error) {
       console.error("Error fetching survey details:", error);

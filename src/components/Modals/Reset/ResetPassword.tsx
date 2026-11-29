@@ -52,7 +52,7 @@ export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
   }, [visible, username, option]);
 
   useEffect(() => {
-    let interval: number | undefined;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (countdown > 0) {
       interval = setInterval(() => {
         setCountdown((prev) => prev - 1);

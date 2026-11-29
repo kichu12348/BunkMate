@@ -1,3 +1,4 @@
+import { studentRequests } from "@bunkmate/core/student-api";
 import axios, { AxiosInstance } from "axios";
 import { API_CONFIG } from "../constants/config";
 import { kvHelper } from "../kv/kvStore";
@@ -39,7 +40,7 @@ class NotificationsService {
 
   async getNotifications(): Promise<Notification[]> {
     try {
-      const response = await this.api.get(API_CONFIG.ENDPOINTS.NOTIFICATIONS);
+      const response = await this.api.request<Notification[]>(studentRequests.alerts());
       return response.data;
     } catch (error) {
       console.error("Error fetching notifications:", error);

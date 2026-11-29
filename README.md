@@ -4,6 +4,14 @@
 
 BunkMate helps students stay on top of their attendance requirements, manage academic activities, complete surveys, and access university-related information from a single application. It was designed to make maintaining the minimum attendance requirement simple while providing additional tools that students actually use every day.
 
+## Monorepo
+
+The Expo app lives at the repo root. [web/](web/README.md) contains the TanStack Start PWA for Cloudflare Workers. [packages/core/](packages/core/package.json) contains the shared student API requests and types, attendance calculations, and theme store and palettes. Each app supplies its own HTTP transport and storage adapters.
+
+Install dependencies once from the root with `bun install --frozen-lockfile`. Start Expo with `bun run start` or the PWA with `bun run web`. Use `bun run web:build` followed by `bun run web:preview` to check the installable build.
+
+Expo reads `.env.local` at the root for local native development. Configure the Worker separately in `web/.dev.vars`.
+
 ## ✨ Features
 
 ### 📊 Attendance Tracking
@@ -374,9 +382,9 @@ bunkmate_cache.db
 ```bash
 git clone https://github.com/kichu12348/BunkMate.git
 cd BunkMate
-npm install
-# create .env file with required variables (see Configuration below)
-npx expo start
+bun install --frozen-lockfile
+# create .env.local with required variables (see Configuration below)
+bun run start
 ```
 
 Scan the QR code with **Expo Go** ([Android](https://play.google.com/store/apps/details?id=host.exp.exponent) · [iOS](https://apps.apple.com/app/expo-go/id982107779)) to preview instantly on your phone.
@@ -387,8 +395,8 @@ Scan the QR code with **Expo Go** ([Android](https://play.google.com/store/apps/
 
 Before running the project, ensure you have:
 
-- **Node.js** v18 or higher — [Download](https://nodejs.org)
-- **npm** or **Yarn** — comes with Node.js
+- **Node.js** v22.18 or higher — [Download](https://nodejs.org)
+- **Bun 1.4.3**
 - **Expo CLI** — install with `npm install -g expo-cli`
 - **EAS CLI** — install with `npm install -g eas-cli`
 - One of the following to run the app:
@@ -414,23 +422,17 @@ cd BunkMate
 ### 2. Install Dependencies
 
 ```bash
-npm install
-```
-
-or
-
-```bash
-yarn install
+bun install --frozen-lockfile
 ```
 
 ---
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env.local` file in the project root.
 
 ```bash
-cp .env.example .env   # if example exists, otherwise create manually
+touch .env.local
 ```
 
 Fill in the following variables:
@@ -495,14 +497,14 @@ npx expo start --clear
 ### Dependencies not installing?
 ```bash
 rm -rf node_modules
-npm install
+bun install --frozen-lockfile
 ```
 
 ### Expo Go showing version mismatch?
 Make sure your Expo Go app is updated to the latest version. The project uses **Expo SDK 54.x**.
 
 ### Environment variable not loading?
-Ensure your `.env` file is in the **project root** (same level as `package.json`) and all variable names start with `EXPO_PUBLIC_`.
+Ensure your `.env.local` file is in the **project root** (same level as `package.json`) and all variable names start with `EXPO_PUBLIC_`.
 
 ### Android emulator not detected?
 Make sure Android Studio is open and the emulator is running before pressing `a` in the Expo terminal.

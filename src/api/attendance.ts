@@ -1,3 +1,4 @@
+import { studentRequests } from "@bunkmate/core/student-api";
 import axios, { AxiosInstance, AxiosResponse } from "axios";
 import { API_CONFIG, ATTENDANCE_THRESHOLDS } from "../constants/config";
 import { kvHelper } from "../kv/kvStore";
@@ -71,7 +72,7 @@ class AttendanceService {
   }> {
     try {
       const response: AxiosResponse<AttendanceApiResponse> =
-        await this.api.post(API_CONFIG.ENDPOINTS.ATTENDANCE.DETAILED, {});
+        await this.api.request<AttendanceApiResponse>(studentRequests.detailedAttendance());
 
       const courseSchedule = daysAttended(response.data);
       const transformedData = this.transformAttendanceResponse(response.data);
@@ -187,10 +188,7 @@ class AttendanceService {
     total_subjects: number;
   }> {
     try {
-      const response: AxiosResponse<any> = await this.api.post(
-        API_CONFIG.ENDPOINTS.ATTENDANCE.SUMMARY,
-        {}
-      );
+      const response: AxiosResponse<any> = await this.api.request(studentRequests.attendanceSummary());
 
       return {
         overall_percentage: response.data.overall_percentage || 0,
