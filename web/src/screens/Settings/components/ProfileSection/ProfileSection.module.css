@@ -1,0 +1,39 @@
+.profile {
+  padding: 24px 20px 20px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: start;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.info {
+  min-width: 0;
+}
+
+.info h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  overflow-wrap: anywhere;
+}
+
+.info p {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  border-radius: 12px;
+  padding: 5px 10px;
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}

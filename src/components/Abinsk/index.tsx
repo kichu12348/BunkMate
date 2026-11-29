@@ -1,6 +1,6 @@
 /**
  * Birthday Gift Modal Component
- * 
+ *
  * A beautiful, interactive birthday gift modal with:
  * - Animated kinetic background orbs
  * - Gift opening sequence with particles
@@ -29,7 +29,6 @@ import Animated, {
   Easing,
   FadeInDown,
 } from "react-native-reanimated";
-import { BlurView } from "expo-blur";
 import { runOnJS } from "react-native-worklets";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import SendraImg from "./sendra.webp";
@@ -73,10 +72,10 @@ const MovingOrb = React.memo(
           withTiming(Math.random() * range * 2 - range, {
             duration: duration,
             easing: Easing.inOut(Easing.sin),
-          })
+          }),
         ),
         -1,
-        true
+        true,
       );
 
       translateY.value = withRepeat(
@@ -88,10 +87,10 @@ const MovingOrb = React.memo(
           withTiming(Math.random() * range * 2 - range, {
             duration: duration * 1.2,
             easing: Easing.inOut(Easing.sin),
-          })
+          }),
         ),
         -1,
-        true
+        true,
       );
     }, [isAntiGravity]);
 
@@ -120,7 +119,7 @@ const MovingOrb = React.memo(
         ]}
       />
     );
-  }
+  },
 );
 
 // 2. Floating Letter
@@ -152,10 +151,10 @@ const FloatingLetter = ({
             }),
             withTiming(Math.random() * 200 - 100, {
               duration: 2000 + Math.random() * 1000,
-            })
+            }),
           ),
           -1,
-          true
+          true,
         );
         floatY.value = withRepeat(
           withSequence(
@@ -164,15 +163,15 @@ const FloatingLetter = ({
             }),
             withTiming(Math.random() * 200 - 100, {
               duration: 2000 + Math.random() * 1000,
-            })
+            }),
           ),
           -1,
-          true
+          true,
         );
         rotate.value = withRepeat(
           withTiming(Math.random() * 360, { duration: 4000 }),
           -1,
-          true
+          true,
         );
       } else {
         // Normal Mode
@@ -182,7 +181,7 @@ const FloatingLetter = ({
         // Entrance
         offset.value = withDelay(
           index * 50,
-          withSpring(0, { damping: 12, stiffness: 100 })
+          withSpring(0, { damping: 12, stiffness: 100 }),
         );
         opacity.value = withDelay(index * 50, withTiming(1, { duration: 400 }));
 
@@ -198,11 +197,11 @@ const FloatingLetter = ({
               withTiming(0, {
                 duration: 2000 + index * 200,
                 easing: Easing.inOut(Easing.sin),
-              })
+              }),
             ),
             -1,
-            true
-          )
+            true,
+          ),
         );
       }
     } else {
@@ -334,7 +333,7 @@ const Abinsk: React.FC<AbinskProps> = ({ isVisible, expiryDate }) => {
         x: Math.random() * width - width * 0.4,
         y: Math.random() * height - height * 0.2,
         duration: 4000 + Math.random() * 3000,
-      }))
+      })),
     );
   }, []);
 
@@ -346,10 +345,10 @@ const Abinsk: React.FC<AbinskProps> = ({ isVisible, expiryDate }) => {
       giftRotate.value = withRepeat(
         withSequence(
           withTiming(-5, { duration: 1500 }),
-          withTiming(5, { duration: 1500 })
+          withTiming(5, { duration: 1500 }),
         ),
         -1, // Infinite loop
-        true
+        true,
       );
     } else {
       containerOpacity.value = withTiming(0, { duration: 400 }, () => {
@@ -374,7 +373,7 @@ const Abinsk: React.FC<AbinskProps> = ({ isVisible, expiryDate }) => {
         damping: 10,
         stiffness: 80,
         mass: 1.2,
-      })
+      }),
     );
 
     // 4. Continuous Image Float
@@ -383,11 +382,11 @@ const Abinsk: React.FC<AbinskProps> = ({ isVisible, expiryDate }) => {
       withRepeat(
         withSequence(
           withTiming(-3, { duration: 2500, easing: Easing.inOut(Easing.sin) }),
-          withTiming(3, { duration: 2500, easing: Easing.inOut(Easing.sin) })
+          withTiming(3, { duration: 2500, easing: Easing.inOut(Easing.sin) }),
         ),
         -1,
-        true
-      )
+        true,
+      ),
     );
   }, []);
 
@@ -436,12 +435,11 @@ const Abinsk: React.FC<AbinskProps> = ({ isVisible, expiryDate }) => {
           {orbs.map((orb) => (
             <MovingOrb key={orb.id} orb={orb} isAntiGravity={isAntiGravity} />
           ))}
-          <BlurView
-            intensity={90}
-            tint="dark"
-            style={StyleSheet.absoluteFill}
-            experimentalBlurMethod="dimezisBlurView"
-            blurReductionFactor={12}
+          <View
+            style={[
+              StyleSheet.absoluteFill,
+              { backgroundColor: "rgba(15, 15, 30, 0.72)" },
+            ]}
           />
         </View>
 
@@ -515,7 +513,10 @@ const Abinsk: React.FC<AbinskProps> = ({ isVisible, expiryDate }) => {
               </View>
 
               {/* Main Image Section */}
-              <Pressable style={styles.imageContainer} onPress={handleSecretTap}>
+              <Pressable
+                style={styles.imageContainer}
+                onPress={handleSecretTap}
+              >
                 <Animated.View style={[styles.imageWrapper, imageStyle]}>
                   <Image
                     source={SendraImg}

@@ -1,0 +1,49 @@
+.composer {
+  padding: 9px var(--gutter) 4px;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.attachment img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.inputRow {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+}
+
+.inputRow textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 100px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  resize: vertical;
+  background: var(--surface);
+  font-size: max(16px, 1rem);
+}
+
+.gifButton {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.sendButton {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+}

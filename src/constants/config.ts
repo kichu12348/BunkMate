@@ -1,61 +1,19 @@
+import { studentApiBase, studentEndpoints } from "@bunkmate/core/student-api";
+import { forumService, ktuService } from "@bunkmate/core/campus";
+
 export const API_CONFIG = {
-  BASE_URL: process.env.EXPO_PUBLIC_API_URL + "/api/v1/Xcr45_salt",
+  BASE_URL: studentApiBase(process.env.EXPO_PUBLIC_API_URL),
   API_VERSION: "v1",
-  ENDPOINTS: {
-    AUTH: {
-      LOGIN: "/login",
-      LOOKUP: "/login/lookup",
-      USER: "/user",
-      RESET: {
-        OPTIONS: "/password/reset/options",
-        REQUEST: "/password/reset/request",
-        VERIFY: "/password/reset",
-      },
-    },
-    ATTENDANCE: {
-      DETAILED: "/attendancereports/student/detailed",
-      SUMMARY: "/attendancereports/student/summary",
-    },
-    INSTITUTIONS: "/institutions",
-    COURSES: "/courses",
-    SUBJECTS: "/subjects",
-    NOTIFICATIONS: "/user/notifications",
-    MY_PROFILE: "/myprofile",
-    EXAMS_AND_ASSIGNMENTS: {
-      GET: "/exams",
-      GET_QUESTIONS: (id: string) =>
-        `/exams/${id}/examquestions?from_view_score=true`,
-      GET_ANSWERS: (id: string) => `/exams/${id}/institutionuser/examanswers`,
-      GET_Q_GROUPS: (id: string) => `/examorquestiongroups?exam_id=${id}`,
-    },
-    SET: {
-      DEFAULT_YEAR: "/user/setting/default_academic_year",
-      DEFAULT_SEMESTER: "/user/setting/default_semester",
-    },
-    SURVEY: {
-      GET: "/studfbsurveys",
-    },
-    INSIGHTS: {
-      LOG: "/insights",
-    },
-  },
+  ENDPOINTS: studentEndpoints,
   TIMEOUT: 60000, // 60 seconds
   RETRY_ATTEMPTS: 3,
 };
 
-export const ATTENDANCE_THRESHOLDS = {
-  DANGER: 75,
-  WARNING: 80,
-  SAFE: 85,
-};
+export { ATTENDANCE_THRESHOLDS } from "@bunkmate/core/attendance-helpers";
 
 export const ADAPTER = "fetch";
 
-export const APP_CONFIG = {
-  NAME: "BunkMate",
-  VERSION: "5.0.0",
-  DESCRIPTION: "Track your attendance and stay above 75%",
-};
+export { appConfig as APP_CONFIG } from "@bunkmate/core/app-config";
 
 import { Easing } from "react-native-reanimated";
 
@@ -81,7 +39,7 @@ export const CHAT_CONFIG = {
     limit: number,
     API_BASE_URL: string,
   ): string => {
-    return `${API_BASE_URL}/get-messages/${offset}/${limit}`;
+    return API_BASE_URL + forumService.history(offset, limit);
   },
   KLIPY_API_KEY: process.env.EXPO_PUBLIC_KLIPY_API_KEY!,
   KLIPY_API_URL: process.env.EXPO_PUBLIC_KLIPY_API_URL!,
@@ -89,10 +47,7 @@ export const CHAT_CONFIG = {
 
 export const KTU_SCRAPER_CONFIG = {
   BASE_URL: process.env.EXPO_PUBLIC_KTU_SCRAPER_BASE_URL!,
-  login: "/login",
-  getCsrfToken: "/get-grade-card-token",
-  getGradeCard: "/grade-card",
-  timeLimit: 420000, // 7 minutes
+  ...ktuService,
 };
 
 export const INSIGHTS_API_URL = process.env.EXPO_PUBLIC_INSIGHTS_URL!;

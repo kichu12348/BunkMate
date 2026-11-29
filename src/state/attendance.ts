@@ -573,7 +573,7 @@ export const useAttendanceStore = create<AttendanceState>((set, get) => ({
             // For all other records, return them unchanged.
             return record;
           })
-          .filter((record) => record !== null); // Filter out any records that were marked for deletion.
+          .filter((record): record is CourseSchedule => record !== null); // Filter out any records that were marked for deletion.
 
         if (updatedSubjectRecords.length > 0) {
           newSchedule.set(subjectId, updatedSubjectRecords);
@@ -622,8 +622,8 @@ export const useAttendanceStore = create<AttendanceState>((set, get) => ({
               is_entered_by_student: 0,
               is_entered_by_professor: 1,
               user_attendance: null,
-              final_attendance: record.attendance,
-              teacher_attendance: record.attendance,
+              final_attendance: record.attendance ?? null,
+              teacher_attendance: record.attendance ?? null,
               last_user_update: null,
             };
 

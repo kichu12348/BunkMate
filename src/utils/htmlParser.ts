@@ -1,5 +1,7 @@
 import { ContentNode } from "../types/content";
 
+export type { ContentNode };
+
 const imgTagRegex = /<img[^>]+src=["']([^"']+)["'][^>]*>/gi;
 const htmlTagRegex = /<[^>]+>/g;
 const brTagRegex = /<br\s*\/?>/gi;

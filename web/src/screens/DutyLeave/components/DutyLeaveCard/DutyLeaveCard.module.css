@@ -1,0 +1,137 @@
+.card {
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 25%, transparent);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dateBadge {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border-radius: 12px;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.dateBadge strong {
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.dateBadge span {
+  font-size: 0.6875rem;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.header h3 {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.header p {
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 30px;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--secondary-text);
+  background: color-mix(in srgb, var(--border) 32%, var(--surface));
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.tag img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.document {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+}
+
+.warning {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--warning) 9%, var(--surface));
+  color: var(--warning);
+  font-size: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 32%, transparent);
+  margin-top: 12px;
+  padding-top: 8px;
+}
+
+.actions button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 0;
+  min-height: 34px;
+  border: 0;
+  color: var(--tone, var(--secondary-text));
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.actions .approve {
+  margin-right: auto;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding-inline: 8px;
+}
+
+.actions .approve[aria-pressed="true"] {
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.previewImage {
+  display: block;
+  min-height: 0;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  flex: 1;
+  object-fit: contain;
+}

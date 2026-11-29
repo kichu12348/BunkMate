@@ -1,0 +1,10 @@
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 0;
+  background: none;
+  border-radius: 22px;
+  padding: 0;
+}

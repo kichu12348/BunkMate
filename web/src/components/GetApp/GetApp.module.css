@@ -1,0 +1,52 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--background);
+}
+
+.option h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.option ol {
+  display: grid;
+  gap: 7px;
+  padding-inline-start: 22px;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--secondary-text);
+}
+
+.inlineIcon {
+  vertical-align: -0.12em;
+  color: var(--primary);
+}
+
+.downloadAction {
+  margin-top: 10px;
+}

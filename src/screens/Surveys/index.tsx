@@ -295,7 +295,7 @@ export const SurveysScreen: React.FC = () => {
           startDate,
           {
             addSuffix: true,
-          }
+          },
         )}.`,
         buttons: [{ text: "OK", style: "default" }],
       });

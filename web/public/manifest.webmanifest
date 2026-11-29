@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "BunkMate",
+  "short_name": "BunkMate",
+  "description": "Track your attendance and stay above 75%",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f5f2",
+  "theme_color": "#f8f5f2",
+  "icons": [
+    {
+      "src": "/icons/icon-1024-light.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-1024-dark.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

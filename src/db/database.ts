@@ -27,8 +27,8 @@ class Database {
         value TEXT NOT NULL
       )
     `);
-    const keys = this.db.getAllSync("SELECT key FROM kv_store");
-    keys.forEach((row: { key: string }) => {
+    const keys = this.db.getAllSync<{ key: string }>("SELECT key FROM kv_store");
+    keys.forEach((row) => {
       this.keySet.add(row.key);
     });
 

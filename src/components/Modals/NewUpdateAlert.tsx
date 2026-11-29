@@ -58,7 +58,7 @@ const NewUpdateAlertModal = ({ visible }: NewUpdateAlertModalProps) => {
       >
         <View
           style={[
-            styles.overlay,
+            StyleSheet.absoluteFill,
             {
               backgroundColor: colors.background + (forceUpdate ? "EF" : "80"),
             },
@@ -172,9 +172,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-  },
-  overlay: {
-    ...StyleSheet.absoluteFill,
   },
   card: {
     width: Math.min(width * 0.9, 420),

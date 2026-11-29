@@ -1,0 +1,55 @@
+.page {
+  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 16px 20px;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 16px;
+  padding-bottom: 100px;
+}
+
+.empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 60px 32px 32px;
+}
+
+.empty > span {
+  color: color-mix(in srgb, var(--secondary-text) 38%, transparent);
+}
+
+.empty p {
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+}
+
+.fab {
+  position: fixed;
+  z-index: 1;
+  right: max(
+    calc((100% - var(--layout)) / 2 + 20px),
+    calc(20px + var(--safe-right))
+  );
+  bottom: calc(24px + var(--safe-bottom));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--primary);
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  color: var(--primary);
+}

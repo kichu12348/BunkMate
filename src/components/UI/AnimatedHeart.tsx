@@ -54,8 +54,8 @@ export default function AnimatedHeart({
         { duration: 200, easing: Easing.in(Easing.ease) },
         (finished) => {
           if (finished) runOnJS(resetAnimation)();
-        }
-      )
+        },
+      ),
     );
   };
 

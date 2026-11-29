@@ -1,0 +1,23 @@
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  width: 100%;
+  border-radius: 12px;
+  background: transparent;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+.outline {
+  border: 1.5px dashed var(--tone, var(--primary));
+  color: var(--tone, var(--primary));
+}
+
+.primary {
+  border: 0;
+  color: #fff;
+  background: var(--tone, var(--primary));
+}

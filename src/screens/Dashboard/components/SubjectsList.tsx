@@ -206,7 +206,7 @@ const createStyles = (colors: ThemeColors) =>
     safeColor: { color: colors.success },
     warningColor: { color: colors.warning },
     dangerColor: { color: colors.danger },
-    
+
     // Skeleton Styles
     skeletonSectionIcon: {
       width: 18,

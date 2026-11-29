@@ -1,0 +1,134 @@
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.fieldLabel small {
+  color: var(--secondary-text);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.pickDate {
+  justify-content: flex-start;
+  text-align: start;
+  background: color-mix(in srgb, var(--primary) 3%, var(--surface));
+}
+
+.duration {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: var(--border);
+  border-radius: 12px;
+}
+
+.duration button,
+.hours button {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px;
+  background: none;
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.duration button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hours button {
+  border-color: var(--border);
+}
+
+.hours button[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+}
+
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--text);
+  background: var(--background);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.upload {
+  cursor: pointer;
+  background: color-mix(in srgb, var(--primary) 3%, var(--surface));
+  font-size: 0.8125rem;
+}
+
+.upload:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 4px 4px 4px 12px;
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.file img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+
+.removeFile {
+  color: var(--error);
+}
+
+.save {
+  background: var(--primary);
+  color: var(--background);
+  border: 0;
+  margin-top: 8px;
+  font-weight: 700;
+}

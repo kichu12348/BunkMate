@@ -1,0 +1,18 @@
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.icon {
+  color: var(--primary);
+}
+
+.summary {
+  font-size: 0.75rem;
+}
+
+.summary strong {
+  color: var(--text);
+}

@@ -1,46 +1,48 @@
-import { create } from "zustand";
-import { ThemeMode, ThemeState } from "../types/theme";
-import { lightTheme, darkTheme } from "../constants/colors";
+import { useStore } from "zustand";
+import { createStore } from "zustand/vanilla";
+import {
+  createThemeStore,
+  type ThemeState as CoreThemeState,
+} from "@bunkmate/core/theme-store";
 import { kvHelper } from "../kv/kvStore";
+import type { ThemeState } from "../types/theme";
 
-export const useThemeStore = create<ThemeState>((set, get) => ({
-  mode: "dark",
-  colors: darkTheme,
+const coreThemeStore = createThemeStore({
+  followSystem: false,
+  read: () => kvHelper.getThemeMode(),
+  write: (preference) =>
+    preference === "system" ? undefined : kvHelper.setThemeMode(preference),
+  onError: (error) =>
+    console.error("Could not persist the theme preference:", error),
+});
+
+let pendingPreviousBackground: string | null = null;
+
+const initialCore = coreThemeStore.getState();
+
+const themeStore = createStore<ThemeState>((set, get) => ({
+  preference: initialCore.preference,
+  systemMode: initialCore.systemMode,
+  mode: initialCore.mode,
+  colors: initialCore.colors,
   isTransitioning: false,
   previousBackground: null,
-  statusBarStyle: "light-content",
-
-  setMode: (mode: ThemeMode) => {
-    const colors = mode === "light" ? lightTheme : darkTheme;
-    const statusBarStyle = mode === "dark" ? "light-content" : "dark-content";
-
-    set({ mode, colors, statusBarStyle });
-
-    try {
-      kvHelper.setThemeMode(mode);
-    } catch (error) {
-      console.error("Failed to save theme preference:", error);
-    }
-  },
+  statusBarStyle:
+    initialCore.mode === "dark" ? "light-content" : "dark-content",
+  setMode: initialCore.setMode,
+  setPreference: initialCore.setPreference,
+  setSystemMode: initialCore.setSystemMode,
+  initializeTheme: initialCore.initializeTheme,
 
   toggleMode: () => {
-    const { mode, colors, isTransitioning } = get();
+    const { isTransitioning, colors } = get();
     if (isTransitioning) return;
 
-    const newMode: ThemeMode = mode === "light" ? "dark" : "light";
-    const newColors = newMode === "light" ? lightTheme : darkTheme;
-
-    set({
-      mode: newMode,
-      colors: newColors,
-      isTransitioning: true,
-      previousBackground: colors.background,
-    });
-
+    pendingPreviousBackground = colors.background;
     try {
-      kvHelper.setThemeMode(newMode);
-    } catch (error) {
-      console.error("Failed to save theme preference:", error);
+      coreThemeStore.getState().toggleMode();
+    } finally {
+      pendingPreviousBackground = null;
     }
   },
 
@@ -49,26 +51,43 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
     set({
       isTransitioning: false,
       previousBackground: null,
-      statusBarStyle: currentMode === "dark" ? "light-content" : "dark-content",
+      statusBarStyle:
+        currentMode === "dark" ? "light-content" : "dark-content",
     });
   },
-
-  initializeTheme: async (appearance: "light" | "dark") => {
-    try {
-      const savedMode = kvHelper.getThemeMode();
-      if (savedMode === "light" || savedMode === "dark") {
-        set({
-          mode: savedMode,
-          colors: savedMode === "light" ? lightTheme : darkTheme,
-          statusBarStyle:
-            savedMode === "dark" ? "light-content" : "dark-content",
-        });
-      } else {
-        const initialMode = appearance === "light" ? "light" : "dark";
-        get().setMode(initialMode);
-      }
-    } catch (error) {
-      console.error("Error initializing theme:", error);
-    }
-  },
 }));
+
+coreThemeStore.subscribe((coreState: CoreThemeState) => {
+  if (pendingPreviousBackground !== null) {
+    const previousBackground = pendingPreviousBackground;
+    pendingPreviousBackground = null;
+    themeStore.setState({
+      preference: coreState.preference,
+      systemMode: coreState.systemMode,
+      mode: coreState.mode,
+      colors: coreState.colors,
+      isTransitioning: true,
+      previousBackground,
+    });
+    return;
+  }
+
+  themeStore.setState({
+    preference: coreState.preference,
+    systemMode: coreState.systemMode,
+    mode: coreState.mode,
+    colors: coreState.colors,
+    statusBarStyle:
+      coreState.mode === "dark" ? "light-content" : "dark-content",
+  });
+});
+
+function useNativeTheme(): ThemeState;
+function useNativeTheme<T>(selector: (state: ThemeState) => T): T;
+function useNativeTheme<T>(
+  selector?: (state: ThemeState) => T,
+): ThemeState | T {
+  return selector ? useStore(themeStore, selector) : useStore(themeStore);
+}
+
+export const useThemeStore = Object.assign(useNativeTheme, themeStore);

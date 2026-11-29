@@ -1,0 +1,28 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid color-mix(in srgb, var(--primary) 13%, transparent);
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.leadingIcon {
+  color: var(--primary);
+}
+
+.body {
+  flex: 1;
+}
+
+.body strong {
+  font-size: 1rem;
+}
+
+.body p {
+  margin-top: 4px;
+  color: var(--secondary-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}

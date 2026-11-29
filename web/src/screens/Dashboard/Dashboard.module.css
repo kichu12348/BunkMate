@@ -1,0 +1,40 @@
+.body {
+  padding-inline: 16px;
+}
+
+.seatingLaunch {
+  margin: 0 0 16px;
+}
+
+.displayFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.displayChip {
+  flex: 1 0 auto;
+  padding-inline: 8px;
+  min-height: 32px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.displayChip[aria-pressed="true"] {
+  border-style: dashed;
+  background: transparent;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-block: 8px 12px;
+}

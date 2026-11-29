@@ -1,0 +1,10 @@
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--tone, var(--primary));
+  min-height: 44px;
+  padding: 8px;
+  font-weight: 600;
+}

@@ -75,7 +75,8 @@ interface SettingsScreenProps {
 }
 
 function debounced(func: Function, delay: number) {
-  let timeoutId: NodeJS.Timeout;
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
   return (...args: unknown[]) => {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => func(...args), delay);
@@ -224,7 +225,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     if (isTransitioning) return;
     toggleMode();
   };
-
 
   const handleCoffee = () => {
     const coffeeUrl = process.env.EXPO_PUBLIC_COFFEE_URL;

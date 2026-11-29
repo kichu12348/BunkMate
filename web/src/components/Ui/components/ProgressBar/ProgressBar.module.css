@@ -1,0 +1,15 @@
+.track {
+  flex: 1;
+  min-height: var(--track-height, 6px);
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: var(--track-height, 6px);
+  border-radius: inherit;
+  background: var(--tone, var(--primary));
+  transition: width 0.35s ease-out;
+}

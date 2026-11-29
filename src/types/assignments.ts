@@ -37,7 +37,7 @@ export interface Answer {
 export interface QA {
   id: number;
   number: string;
-  question: string;
+  question: string | null;
   text: string | null;
   maximum_mark: string;
   answer: string | null;

@@ -1,0 +1,70 @@
+/* Option list – no bullets/padding; pull to the edges of the Sheet's content padding */
+.options {
+  list-style: none;
+  padding: 4px 0 12px;
+  overflow-y: auto;
+  max-height: 60dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.options li + li {
+  border-top: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+}
+
+/* Each row */
+.option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: start;
+  transition: background 0.15s ease;
+}
+
+.option:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Selected row tint */
+.optionSelected {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.optionSelected:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+/* Label text */
+.optionText {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+  letter-spacing: 0.01em;
+}
+
+.optionTextSelected {
+  color: var(--primary);
+  font-weight: 650;
+}
+
+/* Checkmark icon */
+.checkmark {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}

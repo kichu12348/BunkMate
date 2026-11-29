@@ -1,4 +1,5 @@
-import axios, { AxiosInstance, AxiosResponse } from "axios";
+import { studentRequests } from "@bunkmate/core/student-api";
+import axios, { AxiosInstance } from "axios";
 import { API_CONFIG, ADAPTER } from "../constants/config";
 import { kvHelper } from "../kv/kvStore";
 import {
@@ -63,9 +64,8 @@ class AuthService {
 
   async lookupUsername(username: string): Promise<{ users: string[] }> {
     try {
-      const response: AxiosResponse<{ users: string[] }> = await this.api.post(
-        API_CONFIG.ENDPOINTS.AUTH.LOOKUP,
-        { username },
+      const response = await this.api.request<{ users: string[] }>(
+        studentRequests.lookup(username),
       );
 
       return response.data;
@@ -76,13 +76,8 @@ class AuthService {
 
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     try {
-      const response: AxiosResponse<LoginResponse> = await this.api.post(
-        API_CONFIG.ENDPOINTS.AUTH.LOGIN,
-        {
-          username: credentials.username,
-          password: credentials.password,
-          stay_logged_in: credentials.stay_logged_in ?? true,
-        },
+      const response = await this.api.request<LoginResponse>(
+        studentRequests.login(credentials),
       );
 
       // Store the token
@@ -96,8 +91,8 @@ class AuthService {
 
   async getCurrentUser(): Promise<UserProfile> {
     try {
-      const response: AxiosResponse<UserProfile> = await this.api.get(
-        API_CONFIG.ENDPOINTS.MY_PROFILE,
+      const response = await this.api.request<UserProfile>(
+        studentRequests.profile(),
       );
 
       return response.data;
@@ -129,9 +124,7 @@ class AuthService {
 
   async setDefaultYear(year: string): Promise<void> {
     try {
-      await this.api.post(API_CONFIG.ENDPOINTS.SET.DEFAULT_YEAR, {
-        default_academic_year: year,
-      });
+      await this.api.request(studentRequests.setYear(year));
     } catch (error) {
       throw this.handleApiError(error);
     }
@@ -139,9 +132,7 @@ class AuthService {
 
   async setDefaultSemester(semester: string): Promise<void> {
     try {
-      await this.api.post(API_CONFIG.ENDPOINTS.SET.DEFAULT_SEMESTER, {
-        default_semester: semester,
-      });
+      await this.api.request(studentRequests.setSemester(semester));
     } catch (error) {
       throw this.handleApiError(error);
     }
@@ -151,9 +142,9 @@ class AuthService {
     username: string,
   ): Promise<ResetOptionsResponse> {
     try {
-      const res = await this.api.post(API_CONFIG.ENDPOINTS.AUTH.RESET.OPTIONS, {
-        username,
-      });
+      const res = await this.api.request<ResetOptionsResponse>(
+        studentRequests.resetOptions(username),
+      );
       return res.data;
     } catch (error) {
       throw this.handleApiError(error);
@@ -165,10 +156,7 @@ class AuthService {
     option: "mail" | "sms",
   ): Promise<void> {
     try {
-      await this.api.post(API_CONFIG.ENDPOINTS.AUTH.RESET.REQUEST, {
-        username,
-        option,
-      });
+      await this.api.request(studentRequests.requestReset(username, option));
     } catch (error) {
       throw this.handleApiError(error);
     }
@@ -180,12 +168,9 @@ class AuthService {
     password: string,
   ): Promise<void> {
     try {
-      await this.api.post(API_CONFIG.ENDPOINTS.AUTH.RESET.VERIFY, {
-        username,
-        otp,
-        password,
-        password_confirmation: password,
-      });
+      await this.api.request(
+        studentRequests.verifyReset(username, otp, password),
+      );
     } catch (error) {
       throw this.handleApiError(error);
     }

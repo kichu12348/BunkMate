@@ -1,0 +1,63 @@
+.impact {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 25%, transparent);
+  border-radius: 16px;
+  padding-block: 12px;
+  margin-block: 8px;
+}
+
+.impact h2 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0 16px 10px;
+  font-size: 0.875rem;
+}
+
+.headingIcon {
+  color: var(--primary);
+}
+
+.list {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  padding-inline: 16px;
+  scrollbar-width: thin;
+}
+
+.item {
+  flex: none;
+  min-width: 110px;
+  max-width: 166px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 25%, transparent);
+  border-radius: 12px;
+  background: var(--background);
+}
+
+.item h3 {
+  font-size: 0.8125rem;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item p {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+}
+
+.item p strong {
+  color: var(--success);
+}
+
+.empty {
+  padding-inline: 16px;
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+}

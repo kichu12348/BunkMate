@@ -1,3 +1,4 @@
+import { studentRequests } from "@bunkmate/core/student-api";
 import { API_CONFIG, ADAPTER } from "../constants/config";
 import axios, { AxiosInstance } from "axios";
 import { kvHelper } from "../kv/kvStore";
@@ -49,8 +50,8 @@ class AssignmentsAPI {
 
   async getAssignments(): Promise<SubjectAssignments[]> {
     try {
-      const response = await this.api.get(
-        API_CONFIG.ENDPOINTS.EXAMS_AND_ASSIGNMENTS.GET,
+      const response = await this.api.request<SubjectAssignments[]>(
+        studentRequests.assignments(),
       );
       return response.data;
     } catch (error) {
@@ -65,15 +66,9 @@ class AssignmentsAPI {
   }> {
     try {
       const [qResponse, aResponse, qGroupResponse] = await Promise.all([
-        this.api.get(
-          API_CONFIG.ENDPOINTS.EXAMS_AND_ASSIGNMENTS.GET_QUESTIONS(id),
-        ),
-        this.api.get(
-          API_CONFIG.ENDPOINTS.EXAMS_AND_ASSIGNMENTS.GET_ANSWERS(id),
-        ),
-        this.api.get(
-          API_CONFIG.ENDPOINTS.EXAMS_AND_ASSIGNMENTS.GET_Q_GROUPS(id),
-        ),
+        this.api.request<Question[]>(studentRequests.assignmentQuestions(id)),
+        this.api.request<Answer[]>(studentRequests.assignmentAnswers(id)),
+        this.api.request<QuestionGroup[]>(studentRequests.assignmentGroups(id)),
       ]);
       return {
         questions: qResponse.data,

@@ -125,7 +125,7 @@ const DutyLeaveCard: React.FC<{
   onEdit: (leave: DutyLeave) => void;
   hasCoverage?: boolean;
   topInset: number;
-}> = ({ leave, onDelete, onUpdate, onEdit, hasCoverage = true}) => {
+}> = ({ leave, onDelete, onUpdate, onEdit, hasCoverage = true }) => {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
   const [imagePreviewVisible, setImagePreviewVisible] = useState(false);
@@ -1003,7 +1003,7 @@ export const DutyLeaveScreen: React.FC = () => {
                 Your Duty Leaves ({dutyLeaves.length})
               </Text>
             </View>
-          ) : null
+          ) : undefined
         }
         ListEmptyComponent={renderEmpty}
         showsVerticalScrollIndicator={false}

@@ -2,8 +2,9 @@ import { API_BASE_URL } from "../api/chat";
 import { Message } from "../types/api";
 import { WEBSOCKET_TIMEOUT } from "../constants/config";
 import { useEffect, useRef, useCallback } from "react";
+import { forumService } from "@bunkmate/core/campus";
 
-const wsUrl = API_BASE_URL?.replace("http", "ws") + "/ws";
+const wsUrl = API_BASE_URL?.replace("http", "ws") + forumService.socket;
 
 export const useWebSocket = (
   onmessage: (msg: Message) => void,
@@ -11,7 +12,7 @@ export const useWebSocket = (
 ) => {
   const socket = useRef<WebSocket | null>(null);
   const isConnected = useRef<boolean>(false);
-  const timeoutHandle = useRef<NodeJS.Timeout | null>(null);
+  const timeoutHandle = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const memoizedOnMessage = useCallback(onmessage, [onmessage]);
   const memoizedOnConnect = useCallback(

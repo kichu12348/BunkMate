@@ -1,33 +1,12 @@
-export type ThemeMode = 'light' | 'dark';
+import type { ThemeState as CoreThemeState } from "@bunkmate/core/theme-store";
 
-export interface ThemeColors {
-  background: string;
-  surface: string;
-  text: string;
-  textSecondary: string;
-  accent: string;
-  primary: string;
-  secondary: string;
-  danger: string;
-  warning: string;
-  success: string;
-  border: string;
-  shadow: string;
-  error: string;
-  info: string;
-  overlay: string;
-  loaderColors: string[];
-}
+export type { ThemeColors, ThemeMode } from "@bunkmate/core/theme";
+export type { ThemePreference } from "@bunkmate/core/theme-store";
 
-export interface ThemeState {
-  mode: ThemeMode;
-  colors: ThemeColors;
+export interface ThemeState extends CoreThemeState {
   isTransitioning: boolean;
   previousBackground: string | null;
   statusBarStyle: "light-content" | "dark-content";
-  setMode: (mode: ThemeMode) => void;
-  toggleMode: () => void;
-  initializeTheme: (appearance: "light" | "dark") => Promise<void>;
   endTransition: () => void;
 }
 

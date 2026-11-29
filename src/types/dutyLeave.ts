@@ -5,7 +5,8 @@ export interface DutyLeave {
   documentUri?: string;
   documentName?: string;
   documentType?: "image" | "pdf";
-  hours: number[] | "full_day";
+  hours: DutyLeaveHours;
   approved: boolean;
   createdAt: number;
 }
+import type { DutyLeaveHours } from "@bunkmate/core/duty-leave";

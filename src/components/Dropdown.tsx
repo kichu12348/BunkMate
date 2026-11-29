@@ -48,7 +48,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
   const [isVisible, setIsVisible] = useState(false);
 
   const selectedOption = options.find(
-    (option) => option.value === selectedValue
+    (option) => option.value === selectedValue,
   );
 
   const handleSelect = (value: string) => {
@@ -121,12 +121,12 @@ export const Dropdown: React.FC<DropdownProps> = ({
     backgroundColor: interpolateColor(
       progress.value,
       [0, 1],
-      [bgFrom.value, bgTo.value]
+      [bgFrom.value, bgTo.value],
     ),
     borderColor: interpolateColor(
       progress.value,
       [0, 1],
-      [borderFrom.value, borderTo.value]
+      [borderFrom.value, borderTo.value],
     ),
   }));
 
@@ -177,7 +177,9 @@ export const Dropdown: React.FC<DropdownProps> = ({
           <View style={styles.modalContainer}>
             <View style={styles.modal}>
               <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>{label || "Select Option"}</Text>
+                <Text style={styles.modalTitle}>
+                  {label || "Select Option"}
+                </Text>
                 <TouchableOpacity
                   onPress={() => setIsVisible(false)}
                   style={styles.closeButton}
@@ -303,7 +305,7 @@ const createStyles = (colors: ThemeColors) =>
       color: colors.textSecondary,
     },
     optionsList: {
-      flexGrow: 0
+      flexGrow: 0,
     },
     optionsListContent: {
       paddingVertical: 8,

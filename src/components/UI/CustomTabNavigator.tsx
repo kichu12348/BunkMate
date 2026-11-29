@@ -79,7 +79,7 @@ const TextRevealTab: React.FC<TextRevealTabProps> = React.memo(
         borderWidth: withTiming(isActive ? 1.5 : 0, TIMING_CONFIG),
         backgroundColor: withTiming(
           isActive ? `${theme.colors.background}55` : "transparent",
-          TIMING_CONFIG
+          TIMING_CONFIG,
         ),
       };
     });
@@ -123,7 +123,7 @@ const TextRevealTab: React.FC<TextRevealTabProps> = React.memo(
         </Animated.View>
       </TouchableOpacity>
     );
-  }
+  },
 );
 
 const CustomTabNavigator: React.FC<CustomTabNavigatorProps> = ({
@@ -144,7 +144,7 @@ const CustomTabNavigator: React.FC<CustomTabNavigatorProps> = ({
       `${theme.colors.background}AA`,
       `${theme.colors.background}FF`,
     ],
-    [theme.colors.background]
+    [theme.colors.background],
   );
 
   return (

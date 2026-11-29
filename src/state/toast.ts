@@ -1,10 +1,10 @@
 import { create } from "zustand";
 import type { ToastState } from "../types/toast";
 
-let timeOutId: NodeJS.Timeout | null = null;
+let timeOutId: ReturnType<typeof setTimeout> | null = null;
 
 export const useToastStore = create<ToastState>((set) => ({
-  title: null,
+  title: undefined,
   message: null,
   isVisible: false,
   buttons: [],

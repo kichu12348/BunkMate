@@ -1,0 +1,135 @@
+.login {
+  position: relative;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--safe-top) max(24px, calc(var(--safe-right) + 12px))
+    var(--safe-bottom) max(24px, calc(var(--safe-left) + 12px));
+}
+
+.adding {
+  min-height: 0;
+  padding-top: 18px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.login h1 {
+  color: var(--primary);
+  font:
+    400 32px/1.2 Fredoka,
+    system-ui,
+    sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 1rem;
+  color: var(--secondary-text);
+}
+
+.form {
+  margin-bottom: 32px;
+  display: grid;
+}
+
+.unverifiedSubmit {
+  margin-bottom: 16px;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding-inline: 16px;
+  min-height: 52px;
+  margin-bottom: 16px;
+  gap: 12px;
+  color: var(--secondary-text);
+}
+
+.inputRow input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  padding: 12px 8px;
+  background: none;
+  font-size: max(16px, 1rem);
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.rowIconButton {
+  margin-inline: -7px -9px;
+}
+
+.inputRow:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.inputRow input:focus-visible {
+  outline: none;
+}
+
+.inputRow input::placeholder {
+  color: var(--secondary-text);
+  opacity: 1;
+}
+
+.primaryAction {
+  min-height: 52px;
+}
+
+.login footer {
+  text-align: center;
+  color: var(--secondary-text);
+  font-size: 12px;
+  line-height: 16px;
+  padding-block: 24px;
+}
+
+.install {
+  position: absolute;
+  bottom: calc(var(--safe-bottom) + 16px);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.forgot {
+  justify-self: center;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+@media (max-height: 580px) {
+  .login {
+    scroll-padding-block: 20px;
+  }
+
+  .login:focus-within {
+    justify-content: flex-start;
+    padding-top: max(24px, var(--safe-top));
+  }
+
+  .login:focus-within .header {
+    margin-bottom: 24px;
+  }
+
+  .install {
+    position: static;
+    translate: none;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+}

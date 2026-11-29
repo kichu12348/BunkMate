@@ -126,7 +126,9 @@ export function LoginView() {
                     <ActivityIndicator size="small" color="#FFFFFF" />
                   ) : (
                     <View style={styles.primaryButtonContent}>
-                      <Text style={styles.primaryButtonText}>Login to Portal</Text>
+                      <Text style={styles.primaryButtonText}>
+                        Login to Portal
+                      </Text>
                     </View>
                   )}
                 </TouchableOpacity>

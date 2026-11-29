@@ -1,0 +1,20 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-block: 8px;
+  border-radius: 8px;
+  color: var(--secondary-text);
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.error {
+  color: var(--text);
+  background: color-mix(in srgb, var(--error) 15%, var(--surface));
+}
+
+.errorIcon {
+  color: var(--error);
+}

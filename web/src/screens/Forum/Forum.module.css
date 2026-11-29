@@ -1,0 +1,23 @@
+.forum {
+  height: calc(
+    var(--forum-height, 100dvh) - var(--safe-top) - var(--safe-bottom) - 10px
+  );
+  min-height: 275px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  padding-block: 12px;
+}
+
+.thread {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 12px var(--gutter);
+}
+
+.threadButton {
+  margin-bottom: 8px;
+}

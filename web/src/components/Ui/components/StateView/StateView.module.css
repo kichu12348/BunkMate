@@ -1,0 +1,18 @@
+.state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 230px;
+  padding: 24px var(--gutter);
+}
+
+.action {
+  width: auto;
+  padding-inline: 24px;
+}
+
+.spinner {
+  margin-block: 4px;
+}

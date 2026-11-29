@@ -37,6 +37,7 @@ export const useAssignmentStore = create<AssignmentState>((set) => ({
       return mergeQuestionsAndAnswers(questions, answers, questionGroups);
     } catch (error) {
       console.error("Failed to fetch assignments:", error);
+      throw error;
     }
   },
 

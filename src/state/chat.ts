@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { Message } from "../types/api";
-import { INSIGHTS_LOGGED_CODE } from "../constants/config";
+import { forumIdentity } from "@bunkmate/core/campus";
 import { getMessages } from "../api/chat";
 
 interface ChatState {
@@ -20,7 +20,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
   userName: "",
   userId: "",
   initialize: (name) => {
-    const id = `${INSIGHTS_LOGGED_CODE}${name.split(" ").join("_")}`;
+    const id = forumIdentity(name);
     set({ userName: name, userId: id });
   },
   addMessage: (message: Message) => {

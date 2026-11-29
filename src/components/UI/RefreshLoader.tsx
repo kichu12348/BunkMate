@@ -22,7 +22,6 @@ const CLOSE_DURATION = 220;
 const OPEN_EASING = Easing.out(Easing.cubic);
 const CLOSE_EASING = Easing.out(Easing.cubic);
 
-
 export const CustomLoader = ({
   pullProgress,
   size = 1,
@@ -37,7 +36,7 @@ export const CustomLoader = ({
     autoT.value = withRepeat(
       withTiming(1, { duration: 1200, easing: Easing.linear }),
       -1,
-      false
+      false,
     );
   }, []);
 
@@ -65,21 +64,21 @@ export const CustomLoader = ({
           colors.loaderColors[5],
           colors.loaderColors[6],
           colors.loaderColors[7],
-        ]
+        ],
       );
 
       const opacity = interpolate(
         progress,
         [0, 0.1, 0.9, 1],
         [0.3, 1, 1, 0.3],
-        Extrapolation.CLAMP
+        Extrapolation.CLAMP,
       );
 
       const scale = interpolate(
         progress,
         [0, 0.5, 1],
         [0.6, 1, 0.6],
-        Extrapolation.CLAMP
+        Extrapolation.CLAMP,
       );
 
       return {
@@ -150,7 +149,7 @@ const CustomRefreshLoader = ({
           dampenedTranslation,
           [0, REFRESH_THRESHOLD],
           [0, 1],
-          Extrapolation.CLAMP
+          Extrapolation.CLAMP,
         );
       }
     })
@@ -182,13 +181,13 @@ const CustomRefreshLoader = ({
       translationY.value,
       [0, REFRESH_THRESHOLD],
       [0, 1],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     );
     const scale = interpolate(
       translationY.value,
       [0, REFRESH_THRESHOLD],
       [0.5, 1],
-      Extrapolation.CLAMP
+      Extrapolation.CLAMP,
     );
 
     return {

@@ -1,0 +1,40 @@
+.control {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--primary) 19%, transparent);
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+  cursor: pointer;
+}
+
+.control:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.control img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.camera {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  color: #fff;
+  background: var(--primary);
+}

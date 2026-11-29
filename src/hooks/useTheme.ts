@@ -1,5 +1,5 @@
-import { useThemeStore } from '../state/themeStore';
-import { ThemeColors } from '../types/theme';
+import { useThemeStore } from "../state/themeStore";
+import { ThemeColors } from "../types/theme";
 
 export const useTheme = () => {
   const mode = useThemeStore((state) => state.mode);
@@ -17,15 +17,16 @@ export const useTheme = () => {
     toggleMode,
     toggleModeWithTransition: toggleMode,
     initializeTheme,
+
     isTransitioning,
     statusBarStyle,
-    isDark: mode === 'dark',
-    isLight: mode === 'light',
+    isDark: mode === "dark",
+    isLight: mode === "light",
   };
 };
 
 export const useThemedStyles = <T extends Record<string, any>>(
-  styleFactory: (colors: ThemeColors) => T
+  styleFactory: (colors: ThemeColors) => T,
 ): T => {
   const { colors } = useTheme();
   return styleFactory(colors);

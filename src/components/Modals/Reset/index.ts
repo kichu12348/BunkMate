@@ -1,2 +1,2 @@
-export { OptionsModal } from './Options';
-export { ResetPasswordModal } from './ResetPassword';
+export { OptionsModal } from "./Options";
+export { ResetPasswordModal } from "./ResetPassword";

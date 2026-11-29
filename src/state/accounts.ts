@@ -254,6 +254,7 @@ const useAccountStore = create<AccountsState>((set, get) => ({
       return true;
     } catch (error: any) {
       set({ error: error.message, loading: false });
+      return false;
     }
   },
   removeAllAccounts: async () => {

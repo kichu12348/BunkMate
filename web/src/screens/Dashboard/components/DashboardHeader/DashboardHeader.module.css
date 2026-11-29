@@ -1,0 +1,37 @@
+.header {
+  padding: 20px 20px 16px;
+}
+
+.header h1 {
+  font:
+    400 24px/1.2 Fredoka,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.header p {
+  margin-top: 4px;
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+.headerAction {
+  color: var(--secondary-text);
+}
+
+.filters {
+  margin-top: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filterChip {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.getApp {
+  margin-inline-start: auto;
+}

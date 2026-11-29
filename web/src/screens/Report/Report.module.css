@@ -1,0 +1,77 @@
+.header {
+  padding: 16px 20px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+}
+
+.launchBanner {
+  margin: 0 20px 20px;
+}
+
+.dates {
+  padding-inline: 16px;
+}
+
+.dateSection {
+  margin-bottom: 20px;
+}
+
+.dateEmpty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 25%, transparent);
+  background: var(--surface);
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+}
+
+.dateEmptyIcon,
+.emptyIcon {
+  color: var(--success);
+}
+
+.empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 32px;
+  margin-top: 48px;
+}
+
+.empty p {
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+}
+
+.pdfButton {
+  position: fixed;
+  z-index: 1;
+  right: max(
+    calc((100% - var(--layout)) / 2 + 20px),
+    calc(20px + var(--safe-right))
+  );
+  bottom: calc(var(--tab-height) + 50px + var(--safe-bottom));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--primary);
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  color: var(--primary);
+}
+
+@media print {
+  .launchBanner,
+  .pdfButton {
+    display: none;
+  }
+}

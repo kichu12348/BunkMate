@@ -96,11 +96,7 @@ export default function App() {
     <GestureHandlerRootView
       style={{ flex: 1, backgroundColor: colors.background }}
     >
-      <StatusBar
-        barStyle={statusBarStyle}
-        translucent
-        backgroundColor="transparent"
-      />
+      <StatusBar barStyle={statusBarStyle} />
       <ThemeTransitionWrapper>
         <SafeAreaProvider>
           <NavigationContainer onReady={hideSplashScreen}>

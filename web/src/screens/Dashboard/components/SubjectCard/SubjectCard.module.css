@@ -1,0 +1,93 @@
+.card {
+  display: block;
+  padding: 16px;
+  margin-block: 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.card:active {
+  opacity: 0.8;
+}
+
+.safe {
+  --tone: #22c55e;
+}
+.warning {
+  --tone: #f59e0b;
+}
+.danger {
+  --tone: #ef4444;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.row > div {
+  min-width: 0;
+}
+
+.row h3 {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.row p {
+  color: var(--secondary-text);
+  font-size: 12px;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+.statusBadge {
+  border-radius: 22px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--tone);
+  color: #fff;
+  flex: none;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.stats > div {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.stats span {
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+
+.stats strong {
+  font-size: 18px;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+
+.advice {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}

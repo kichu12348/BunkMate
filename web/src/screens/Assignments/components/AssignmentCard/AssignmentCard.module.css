@@ -1,0 +1,42 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  background: var(--surface);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 2px 4px var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.titleRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+
+.titleRow h2 {
+  align-self: center;
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+.typeIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--tone);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 13%, var(--surface));
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+}

@@ -45,7 +45,9 @@ export function mergeQuestionsAndAnswers(
   totalMaxMarks: number;
 } {
   const answerMap = new Map(answers.map((a) => [a.examquestion_id, a]));
-  const groupMap = new Map(questionGroups.map((g) => [g.id, []]));
+  const groupMap = new Map<number, QA[]>(
+    questionGroups.map((g) => [g.id, []]),
+  );
   const bestOfMap = new Map(
     questionGroups.map((g) => [g.id, Number(g.best_of_questions)]),
   );
@@ -67,10 +69,13 @@ export function mergeQuestionsAndAnswers(
       score: a?.score ?? null,
     };
 
-    const group = groupMap.get(q.orquestion_group_id);
-    if (group) {
+    const group =
+      q.orquestion_group_id !== null
+        ? groupMap.get(q.orquestion_group_id)
+        : undefined;
+    if (group && q.orquestion_group_id !== null) {
       group.push(data);
-      groupMap.set(q.orquestion_group_id!, group);
+      groupMap.set(q.orquestion_group_id, group);
     } else if (q.orquestion_group_id === null) {
       groupMap.set(q.id, [data]);
       bestOfMap.set(q.id, 1);
