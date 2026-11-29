@@ -8,4 +8,3 @@ export interface ThemeTransitionWrapperProps {
   children: React.ReactNode;
   style?: StyleProp<ViewStyle>;
 }
-

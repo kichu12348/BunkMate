@@ -36,7 +36,7 @@ export const ThemeTransitionOverlay: React.FC<ThemeTransitionOverlayProps> = ({
           if (finished) {
             runOnJS(endTransition)();
           }
-        }
+        },
       );
     }
   }, [isTransitioning, previousBackground, duration, endTransition, opacity]);

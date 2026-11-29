@@ -5,4 +5,3 @@ export type {
   ThemeTransitionOverlayProps,
   ThemeTransitionWrapperProps,
 } from "./types";
-

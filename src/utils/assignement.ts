@@ -45,9 +45,7 @@ export function mergeQuestionsAndAnswers(
   totalMaxMarks: number;
 } {
   const answerMap = new Map(answers.map((a) => [a.examquestion_id, a]));
-  const groupMap = new Map<number, QA[]>(
-    questionGroups.map((g) => [g.id, []]),
-  );
+  const groupMap = new Map<number, QA[]>(questionGroups.map((g) => [g.id, []]));
   const bestOfMap = new Map(
     questionGroups.map((g) => [g.id, Number(g.best_of_questions)]),
   );

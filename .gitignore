@@ -40,3 +40,7 @@ yarn-error.*
 api_endpoints.txt
 
 data.json
+
+.vscode/
+.fallow/
+.cloudflare/

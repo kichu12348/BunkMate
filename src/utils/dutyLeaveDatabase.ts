@@ -148,7 +148,9 @@ export class DutyLeaveDatabase {
   ): Promise<void> {
     try {
       const key = this.getKey(leave.id, accountId);
-      const exists = (await database.has(key)) || (await database.has(this.getLegacyKey(leave.id)));
+      const exists =
+        (await database.has(key)) ||
+        (await database.has(this.getLegacyKey(leave.id)));
       if (!exists) {
         throw new Error(`Duty leave with id ${leave.id} not found`);
       }

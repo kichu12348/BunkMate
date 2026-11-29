@@ -51,8 +51,7 @@ const themeStore = createStore<ThemeState>((set, get) => ({
     set({
       isTransitioning: false,
       previousBackground: null,
-      statusBarStyle:
-        currentMode === "dark" ? "light-content" : "dark-content",
+      statusBarStyle: currentMode === "dark" ? "light-content" : "dark-content",
     });
   },
 }));

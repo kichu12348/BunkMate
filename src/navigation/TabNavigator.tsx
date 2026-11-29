@@ -105,4 +105,3 @@ export const TabNavigator: React.FC = () => {
     </Tab.Navigator>
   );
 };
-

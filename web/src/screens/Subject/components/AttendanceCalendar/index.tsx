@@ -43,7 +43,7 @@ export function AttendanceCalendar({
     <>
       <section className={blockClassName}>
         <h2>Attendance History</h2>
-        <p className={ui.muted}>
+        <p className={ui.muted} style={{ marginBottom: "0.8rem" }}>
           Your attendance pattern for {monthFormatter.format(month)}
         </p>
         <div className={styles.calendar}>

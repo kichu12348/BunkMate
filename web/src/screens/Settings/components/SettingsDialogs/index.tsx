@@ -1,10 +1,4 @@
-import {
-  Icon,
-  Notice,
-  Sheet,
-  TextButton,
-  ui,
-} from "../../../../components/Ui";
+import { Icon, Notice, Sheet, TextButton, ui } from "../../../../components/Ui";
 import styles from "./SettingsDialogs.module.css";
 
 /** Picker sheet for updating the active academic year or semester preference. */

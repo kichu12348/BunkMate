@@ -20,10 +20,7 @@ interface SettingsState {
   // Actions
   setAcademicYear: (year: string) => Promise<void>;
   setSemester: (semester: string) => Promise<void>;
-  setAcademicYearAndSemester: (
-    year: string,
-    semester: string,
-  ) => Promise<void>;
+  setAcademicYearAndSemester: (year: string, semester: string) => Promise<void>;
   clearError: () => void;
 }
 

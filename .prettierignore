@@ -1,4 +1,10 @@
 node_modules/
+dist/
+.expo/
+.github/
+.vscode/
+.fallow/
+.cloudflare/
 *.md
 *.json
 *.toml

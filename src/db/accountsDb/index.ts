@@ -73,10 +73,11 @@ export async function upsertAccount(
   const db = database.getDatabase();
   const existing = await getAccountByUsername(username);
   if (existing) {
-    await db.runAsync(
-      `UPDATE accounts SET name = ?, token = ? WHERE id = ?`,
-      [name, token, existing.id],
-    );
+    await db.runAsync(`UPDATE accounts SET name = ?, token = ? WHERE id = ?`, [
+      name,
+      token,
+      existing.id,
+    ]);
     return { ...existing, name, token };
   }
   return insertAccount(name, username, token);
