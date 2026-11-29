@@ -23,8 +23,14 @@ import type {
 } from "@bunkmate/core/attendance-types";
 import type { Profile } from "../domain/models";
 
+type SessionState =
+  | { profile: Profile; readCache: boolean }
+  | { profile: null; readCache: false }
+  | undefined;
+
 function useAppState() {
-  const [profile, setProfile] = useState<Profile | null>();
+  const [session, setSession] = useState<SessionState>();
+  const profile = session === undefined ? undefined : session.profile;
   const [sessionError, setSessionError] = useState("");
   const [snapshot, setSnapshot] = useState<AttendanceSnapshot>();
   const [manual, setManual] = useState<ManualMark[]>([]);
@@ -43,18 +49,25 @@ function useAppState() {
     try {
       const current = await api<Profile>("session", undefined, signal);
       if (signal?.aborted) return;
-      setProfile(current);
+      setSession({ profile: current, readCache: true });
       setOffline(false);
       await storage.setOfflineProfile(current).catch(() => undefined);
     } catch (error) {
       if (signal?.aborted) return;
       if (error instanceof ApiError && error.status === 401) {
         await storage.setOfflineProfile().catch(() => undefined);
-        setProfile(null);
+        setSession({ profile: null, readCache: false });
       } else if (error instanceof TypeError && !navigator.onLine) {
         const cached = await storage.getOfflineProfile().catch(() => undefined);
         if (!signal?.aborted) {
-          setProfile(cached ?? null);
+          setSession(
+            cached
+              ? {
+                  profile: { ...cached, year: "0", semester: "0" },
+                  readCache: true,
+                }
+              : { profile: null, readCache: false },
+          );
           setOffline(true);
         }
       } else {
@@ -69,20 +82,23 @@ function useAppState() {
     return () => controller.abort();
   }, [loadSession]);
 
+  const clearActiveData = useCallback(() => {
+    ++iteration.current;
+    pending.current?.abort();
+    setLoading(false);
+    setSnapshot(undefined);
+    setManual([]);
+    setReportError("");
+  }, []);
+
   const selectProfile = useCallback(
     (current: Profile) => {
-      if (profile?.id !== current.id) {
-        ++iteration.current;
-        pending.current?.abort();
-        setSnapshot(undefined);
-        setManual([]);
-        setReportError("");
-      }
-      setProfile(current);
+      if (profile?.id !== current.id) clearActiveData();
+      setSession({ profile: current, readCache: true });
       setOffline(false);
       void storage.setOfflineProfile(current).catch(() => undefined);
     },
-    [profile?.id],
+    [profile?.id, clearActiveData],
   );
 
   const refresh = useCallback(
@@ -100,7 +116,7 @@ function useAppState() {
       try {
         if (readCache) {
           const [cached, marks] = await Promise.all([
-            storage.getSnapshot(current).catch(() => undefined),
+            storage.getSnapshot(current.id).catch(() => undefined),
             storage.getMarks(current.id).catch(() => []),
           ]);
           if (id !== iteration.current) return;
@@ -118,12 +134,13 @@ function useAppState() {
         if (id !== iteration.current) return;
         setSnapshot(fresh);
         setOffline(false);
-        void storage.putSnapshot(current, fresh).catch(() => undefined);
+        void storage.putSnapshot(current.id, fresh).catch(() => undefined);
       } catch (error) {
         if (id !== iteration.current || controller.signal.aborted) return;
         if (error instanceof ApiError && error.status === 401) {
           await storage.setOfflineProfile().catch(() => undefined);
-          if (id === iteration.current) setProfile(null);
+          if (id === iteration.current)
+            setSession({ profile: null, readCache: false });
         } else if (error instanceof ApiError && error.status === 409) {
           setSnapshot(undefined);
           setManual([]);
@@ -140,17 +157,17 @@ function useAppState() {
   );
 
   useEffect(() => {
-    if (profile) void refresh(profile, true);
+    if (session?.profile) void refresh(session.profile, session.readCache);
     return () => {
       ++iteration.current;
       pending.current?.abort();
     };
-  }, [profile, refresh]);
+  }, [session, refresh]);
 
   useEffect(() => {
     function reconnect() {
-      if (profile) void refresh(profile);
-      else void loadSession();
+      if (!profile || offline) void loadSession();
+      else void refresh(profile);
     }
     function disconnect() {
       setOffline(true);
@@ -161,7 +178,7 @@ function useAppState() {
       removeEventListener("online", reconnect);
       removeEventListener("offline", disconnect);
     };
-  }, [profile, refresh, loadSession]);
+  }, [profile, offline, refresh, loadSession]);
 
   const schedule = useMemo(
     () =>
@@ -208,24 +225,38 @@ function useAppState() {
   }
 
   async function updatePreference(field: "year" | "semester", value: string) {
-    selectProfile(
-      await api<Profile>(
-        "preferences",
-        { field, value },
-        undefined,
-        profile?.id,
-      ),
+    const updated = await api<Profile>(
+      "preferences",
+      { field, value },
+      undefined,
+      profile?.id,
     );
+    ++iteration.current;
+    pending.current?.abort();
+    setSnapshot(undefined);
+    setReportError("");
+    setSession({ profile: updated, readCache: false });
+    setOffline(false);
   }
 
   async function logout() {
-    await api("logout", {}, undefined, profile?.id);
-    ++iteration.current;
-    pending.current?.abort();
-    setProfile(null);
-    setSnapshot(undefined);
-    setManual([]);
-    await storage.setOfflineProfile().catch(() => undefined);
+    const result = await api<{ profile?: Profile | null }>(
+      "logout",
+      {},
+      undefined,
+      profile?.id,
+    );
+    const nextProfile = result?.profile ?? null;
+    clearActiveData();
+    setOffline(false);
+    setReportSelection(undefined);
+    if (nextProfile) {
+      setSession({ profile: nextProfile, readCache: true });
+      await storage.setOfflineProfile(nextProfile).catch(() => undefined);
+    } else {
+      setSession({ profile: null, readCache: false });
+      await storage.setOfflineProfile().catch(() => undefined);
+    }
   }
 
   return {

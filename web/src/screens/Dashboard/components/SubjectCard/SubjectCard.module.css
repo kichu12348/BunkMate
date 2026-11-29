@@ -58,7 +58,7 @@
 
 .stats {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   margin-bottom: 12px;
 }
 

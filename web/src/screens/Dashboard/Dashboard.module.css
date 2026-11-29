@@ -6,16 +6,6 @@
   margin: 0 0 16px;
 }
 
-.loadingCard {
-  border-radius: 20px;
-  background: var(--surface);
-  overflow: hidden;
-  margin: 0 0 16px;
-  display: grid;
-  place-items: center;
-  min-height: 220px;
-}
-
 .displayFilters {
   display: flex;
   flex-wrap: wrap;

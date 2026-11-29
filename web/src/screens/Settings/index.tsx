@@ -186,6 +186,7 @@ export function Settings() {
           onConfirm={() =>
             void perform(async () => {
               await logout();
+              setConfirm(false);
               await navigate({ to: "/", replace: true });
             })
           }

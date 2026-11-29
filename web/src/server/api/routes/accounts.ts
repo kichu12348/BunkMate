@@ -9,15 +9,16 @@ import {
   requireSession,
 } from "../middleware";
 import {
-  KTU_COOKIE,
   SESSION_COOKIE,
-  clearHostCookie,
+  activateSession,
+  deleteSessions,
   findSession,
   readSavedSessions,
-  setHostCookie,
+  unsealSessionToken,
   writeSavedSessionsCookie,
 } from "../session-store";
-import type { AppEnv } from "../types";
+import { fetchUpstreamProfile, parseAccount } from "../student-client";
+import { UpstreamError, type AppEnv } from "../types";
 
 /** Multi-account listing, switching, and removal routes mounted at `/api/accounts`. */
 export const accountRoutes = new Hono<AppEnv>();
@@ -31,11 +32,11 @@ accountRoutes.get("/", async (c) => {
     (await readSavedSessions(c)).map(async (entry) => {
       const stored = await findSession(entry.value, c.env);
       return stored && stored.account_id === entry.id
-        ? (JSON.parse(stored.profile) as Profile)
+        ? parseAccount(stored.profile)
         : null;
     }),
   );
-  return c.json([JSON.parse(session.profile), ...profiles.filter(Boolean)]);
+  return c.json([parseAccount(session.profile), ...profiles.filter(Boolean)]);
 });
 
 accountRoutes.post("/switch", async (c) => {
@@ -53,17 +54,23 @@ accountRoutes.post("/switch", async (c) => {
   }
 
   const remaining = accounts.filter((item) => item.id !== accountId);
+  let profile: Profile;
+  try {
+    const token = await unsealSessionToken(selected, c.env);
+    profile = await fetchUpstreamProfile(c.get("upstream"), token);
+  } catch (error) {
+    if (error instanceof UpstreamError && error.status === 401) {
+      await deleteSessions(c.env, [selected.id_hash]);
+      await writeSavedSessionsCookie(c, remaining);
+      return c.json({ message: "Sign in to that student account again." }, 404);
+    }
+    throw error;
+  }
+
   const current = getCookie(c, SESSION_COOKIE);
   if (current) remaining.unshift({ id: session.account_id, value: current });
-  const age = Math.max(
-    0,
-    Math.floor((selected.expires_at - Date.now()) / 1000),
-  );
-
-  setHostCookie(c, SESSION_COOKIE, entry.value, age);
-  await writeSavedSessionsCookie(c, remaining.slice(0, 4));
-  clearHostCookie(c, KTU_COOKIE);
-  return c.json(JSON.parse(selected.profile));
+  await activateSession(c, entry.value, selected, remaining);
+  return c.json(profile);
 });
 
 accountRoutes.post("/remove", async (c) => {
@@ -80,9 +87,7 @@ accountRoutes.post("/remove", async (c) => {
   }
 
   const remaining = accounts.filter((item) => item.id !== accountId);
-  await c.env.SESSIONS.prepare("DELETE FROM sessions WHERE id_hash = ?")
-    .bind(selected.id_hash)
-    .run();
+  await deleteSessions(c.env, [selected.id_hash]);
   await writeSavedSessionsCookie(c, remaining);
   return c.json({ ok: true });
 });

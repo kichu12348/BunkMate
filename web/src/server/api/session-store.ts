@@ -7,12 +7,18 @@ import {
   sha256Base64,
   unsealValue,
 } from "./crypto";
-import type { AppEnv, Env, SavedSession, Session } from "./types";
+import {
+  UpstreamError,
+  type AppEnv,
+  type Env,
+  type SavedSession,
+  type Session,
+} from "./types";
 
 export const SESSION_COOKIE = "__Host-bunkmate";
 export const KTU_COOKIE = "__Host-bunkmate-ktu";
 export const ACCOUNTS_COOKIE = "__Host-bunkmate-accounts";
-export const SESSION_LIFETIME_SECONDS = 60 * 60 * 24 * 14;
+export const SESSION_LIFETIME_SECONDS = 60 * 60 * 24 * 365; // one year
 
 export const HOST_COOKIE_OPTIONS = {
   path: "/",
@@ -60,6 +66,56 @@ export function unsealSessionToken(
   env: Env,
 ): Promise<string> {
   return unsealValue(session.token, env, session.id_hash);
+}
+
+/** Deletes D1 session records matching the provided session ID hashes. */
+export async function deleteSessions(
+  env: Env,
+  hashes: readonly string[],
+): Promise<void> {
+  if (!hashes.length) return;
+  await env.SESSIONS.batch(
+    hashes.map((id) =>
+      env.SESSIONS.prepare("DELETE FROM sessions WHERE id_hash = ?").bind(id),
+    ),
+  );
+}
+
+/** Promotes a saved session to the active session cookie and updates saved accounts. */
+export async function activateSession(
+  c: Context<AppEnv>,
+  sessionValue: string,
+  selected: Session,
+  remaining: SavedSession[],
+): Promise<void> {
+  const age = Math.max(
+    0,
+    Math.floor((selected.expires_at - Date.now()) / 1000),
+  );
+  setHostCookie(c, SESSION_COOKIE, sessionValue, age);
+  await writeSavedSessionsCookie(c, remaining.slice(0, 4));
+  clearHostCookie(c, KTU_COOKIE);
+}
+
+/** Runs an upstream student API action with the active session token and cleans up expired sessions on 401. */
+export async function withStudentSession(
+  c: Context<AppEnv>,
+  action: (token: string) => Promise<Response>,
+): Promise<Response> {
+  const session = c.get("session");
+  try {
+    const token = await unsealSessionToken(session, c.env);
+    return await action(token);
+  } catch (error) {
+    if (error instanceof UpstreamError && error.status === 401) {
+      await c.env.SESSIONS.prepare("DELETE FROM sessions WHERE id_hash = ?")
+        .bind(session.id_hash)
+        .run();
+      clearHostCookie(c, SESSION_COOKIE);
+      return c.json({ message: "Your session expired. Sign in again." }, 401);
+    }
+    throw error;
+  }
 }
 
 /** Reads and decrypts the multi-account list stored in the saved accounts cookie. */

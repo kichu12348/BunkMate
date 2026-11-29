@@ -10,7 +10,7 @@ export function ProfileSection({ profile }: { profile?: Profile | null }) {
       <div className={styles.card}>
         {profile && <ProfilePhoto key={profile.id} account={profile.id} />}
         <div className={styles.info}>
-          <h2>{profile?.name}</h2>
+          <h2>{profile?.username}</h2>
           <p>
             <Icon name="school" size={14} /> Student Account
           </p>

@@ -18,7 +18,7 @@
   gap: 8px;
 }
 
-.hours button {
+.hourTile {
   display: grid;
   gap: 4px;
   border: 1px solid var(--tone, var(--border));
@@ -26,12 +26,11 @@
   padding: 8px 2px;
   border-radius: 8px;
   background: color-mix(in srgb, var(--tone, transparent) 13%, var(--surface));
+  place-content: center;
+  text-align: center;
 }
 
 .hours span {
   font-size: 12px;
 }
 
-.formActions {
-  margin-top: 16px;
-}

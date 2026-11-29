@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import type { Profile } from "../../../domain/models";
 import {
   isSeatingAdmin,
   lookupSeating,
@@ -15,6 +14,7 @@ import {
   requireSeatingAdmin,
   requireSession,
 } from "../middleware";
+import { parseAccount } from "../student-client";
 import type { AppEnv } from "../types";
 
 /** Exam seating publications, lookup, OCR import, and admin publish routes mounted at `/api/exam-seating`. */
@@ -24,8 +24,8 @@ const seatingPaths = ["/", "/lookup", "/import", "/publish"] as const;
 protectPaths(seatingRoutes, seatingPaths, requireSession, requireAccountHeader);
 
 seatingRoutes.get("/", async (c) => {
-  const profile = JSON.parse(c.get("session").profile) as Profile;
-  const admin = isSeatingAdmin(c.env.BUNKMATE_SEATING_ADMINS, profile.username);
+  const account = parseAccount(c.get("session").profile);
+  const admin = isSeatingAdmin(c.env.BUNKMATE_SEATING_ADMINS, account.username);
   return c.json({
     admin,
     publications: await seatingPublications(c.env.SESSIONS),

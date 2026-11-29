@@ -8,7 +8,15 @@ import type { Lesson, Mark } from "@bunkmate/core/attendance-types";
 import type { IconName, Tone } from "../../../components/Ui";
 
 export const hours = [1, 2, 3, 4, 5, 6] as const;
-export const dayNames = ["M", "T", "W", "T", "F", "S", "S"] as const;
+export const dayNames = [
+  "Sun",
+  "Mon",
+  "Tue",
+  "Wed",
+  "Thu",
+  "Fri",
+  "Sat",
+] as const;
 export const monthFormatter = new Intl.DateTimeFormat("en", {
   month: "long",
   year: "numeric",
@@ -21,11 +29,7 @@ export const fullDateFormatter = new Intl.DateTimeFormat("en", {
 });
 
 export function markTitle(mark?: Mark | null): string {
-  return mark === "present"
-    ? "Present"
-    : mark === "absent"
-      ? "Absent"
-      : "Unmarked";
+  return mark === "present" ? "Present" : mark === "absent" ? "Absent" : "";
 }
 
 export interface OverviewCardItem {
@@ -95,6 +99,8 @@ export interface CalendarCell {
   within: boolean;
   count: number;
   tone?: "warning" | "danger" | "safe";
+  /** Per-session tone stops for the linear gradient, ordered by hour. */
+  gradientTones: Array<"warning" | "danger" | "safe" | "none">;
 }
 
 /** Generates Monday-first calendar cells with conflict/absent/present states for a month. */
@@ -102,7 +108,7 @@ export function buildCalendarDays(
   month: Date,
   lessons: Lesson[],
 ): CalendarCell[] {
-  const firstOffset = (month.getDay() + 6) % 7;
+  const firstOffset = month.getDay(); // 0 = Sunday, matches native Sun-first layout
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   const cellCount = Math.ceil((days + firstOffset) / 7) * 7;
 
@@ -122,6 +128,18 @@ export function buildCalendarDays(
         : entries.some((lesson) => lesson.final === "present")
           ? "safe"
           : undefined;
-    return { date, key, within, count: entries.length, tone };
+    const gradientTones: Array<"warning" | "danger" | "safe" | "none"> =
+      entries.length === 0
+        ? []
+        : entries.map((lesson) =>
+            lesson.conflict
+              ? "warning"
+              : lesson.final === "absent"
+                ? "danger"
+                : lesson.final === "present"
+                  ? "safe"
+                  : "none",
+          );
+    return { date, key, within, count: entries.length, tone, gradientTones };
   });
 }

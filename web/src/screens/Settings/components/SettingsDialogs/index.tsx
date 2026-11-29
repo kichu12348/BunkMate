@@ -1,5 +1,5 @@
 import {
-  ActionButton,
+  Icon,
   Notice,
   Sheet,
   TextButton,
@@ -29,20 +29,34 @@ export function PreferenceSelectionSheet({
     <Sheet
       title={kind === "year" ? "Academic Year" : "Semester"}
       close={onClose}
+      placement="center"
     >
-      <div className={styles.options}>
-        {options.map((option) => (
-          <ActionButton
-            type="button"
-            key={option.value}
-            disabled={busy}
-            aria-pressed={currentValue === option.value}
-            onClick={() => onSelect(option.value)}
-          >
-            {option.label}
-          </ActionButton>
-        ))}
-      </div>
+      <ul className={styles.options} role="listbox">
+        {options.map((option) => {
+          const selected = currentValue === option.value;
+          return (
+            <li key={option.value} role="option" aria-selected={selected}>
+              <button
+                type="button"
+                className={`${styles.option}${selected ? ` ${styles.optionSelected}` : ""}`}
+                disabled={busy}
+                onClick={() => onSelect(option.value)}
+              >
+                <span
+                  className={`${styles.optionText}${selected ? ` ${styles.optionTextSelected}` : ""}`}
+                >
+                  {option.label}
+                </span>
+                {selected && (
+                  <span className={styles.checkmark}>
+                    <Icon name="checkmark" size={20} />
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
       {error && <Notice error>{error}</Notice>}
     </Sheet>
   );
@@ -62,13 +76,13 @@ export function LogoutConfirmSheet({
 }) {
   return (
     <Sheet title="Confirm Logout" placement="center" close={onClose}>
-      <p className={ui.muted}>Log out of all saved accounts in this browser?</p>
+      <p className={ui.muted}>Are you sure you want to logout?</p>
       <div className={ui.spread}>
         <TextButton disabled={busy} onClick={onClose}>
           Cancel
         </TextButton>
         <TextButton tone="danger" disabled={busy} onClick={onConfirm}>
-          Logout
+          {busy ? "Logging out…" : "Logout"}
         </TextButton>
       </div>
       {error && <Notice error>{error}</Notice>}

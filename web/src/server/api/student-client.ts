@@ -1,10 +1,16 @@
 import {
   studentApiBase,
   studentEndpoints,
+  studentRequests,
   type StudentRequest,
 } from "@bunkmate/core/student-api";
-import type { Profile } from "../../domain/models";
-import { UpstreamError, type Env, type UpstreamProfile } from "./types";
+import type { Account, Profile } from "../../domain/models";
+import {
+  UpstreamError,
+  type Env,
+  type UpstreamProfile,
+  type UpstreamRequester,
+} from "./types";
 
 type AuthFailure = "user-agent" | "database" | "session" | "unclassified";
 
@@ -176,7 +182,31 @@ export function toProfile({
     name:
       [first_name, last_name].filter(Boolean).join(" ").trim() || user.username,
     username: user.username,
-    year: user.settings?.default_academic_year ?? "",
-    semester: user.settings?.default_semester ?? "0",
+    year: user.settings?.default_academic_year || "0",
+    semester: user.settings?.default_semester || "0",
   };
+}
+
+/** Extracts the identity fields persisted for a session without academic filter state. */
+export function toAccount({ id, name, username }: Account): Account {
+  return { id, name, username };
+}
+
+/** Parses a stored session profile JSON payload, stripping any legacy academic filter fields. */
+export function parseAccount(raw: string): Account {
+  const data = JSON.parse(raw) as Partial<Account>;
+  return {
+    id: typeof data.id === "string" ? data.id : "",
+    name: typeof data.name === "string" ? data.name : "",
+    username: typeof data.username === "string" ? data.username : "",
+  };
+}
+
+/** Fetches the current profile and server-side academic preferences from the upstream student API. */
+export async function fetchUpstreamProfile(
+  upstream: UpstreamRequester,
+  token: string,
+): Promise<Profile> {
+  const response = await upstream(studentRequests.profile(), token);
+  return toProfile((await response.json()) as UpstreamProfile);
 }

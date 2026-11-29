@@ -1,5 +1,5 @@
 import { studentRequests } from "@bunkmate/core/student-api";
-import { Hono, type Context } from "hono";
+import { Hono } from "hono";
 import { forwardJson, readJsonBody, requireTextField } from "../http";
 import {
   protectPaths,
@@ -7,13 +7,9 @@ import {
   requireAccountHeader,
   requireSession,
 } from "../middleware";
-import {
-  SESSION_COOKIE,
-  clearHostCookie,
-  unsealSessionToken,
-} from "../session-store";
-import { toProfile } from "../student-client";
-import { UpstreamError, type AppEnv, type UpstreamProfile } from "../types";
+import { withStudentSession } from "../session-store";
+import { fetchUpstreamProfile } from "../student-client";
+import { UpstreamError, type AppEnv } from "../types";
 
 /** Authenticated upstream student portal routes (attendance, alerts, surveys, assignments, preferences). */
 export const studentRoutes = new Hono<AppEnv>();
@@ -30,26 +26,6 @@ const studentPaths = [
 ] as const;
 
 protectPaths(studentRoutes, studentPaths, requireSession, requireAccountHeader);
-
-async function withStudentSession(
-  c: Context<AppEnv>,
-  action: (token: string) => Promise<Response>,
-): Promise<Response> {
-  const session = c.get("session");
-  try {
-    const token = await unsealSessionToken(session, c.env);
-    return await action(token);
-  } catch (error) {
-    if (error instanceof UpstreamError && error.status === 401) {
-      await c.env.SESSIONS.prepare("DELETE FROM sessions WHERE id_hash = ?")
-        .bind(session.id_hash)
-        .run();
-      clearHostCookie(c, SESSION_COOKIE);
-      return c.json({ message: "Your session expired. Sign in again." }, 401);
-    }
-    throw error;
-  }
-}
 
 function parseSurveyAnswers(data: Record<string, unknown>) {
   if (
@@ -175,18 +151,7 @@ studentRoutes.post("/preferences", (c) =>
     if (field === "year") await upstream(studentRequests.setYear(value), token);
     else await upstream(studentRequests.setSemester(value), token);
 
-    const session = c.get("session");
-    const profile = toProfile(
-      (await (
-        await upstream(studentRequests.profile(), token)
-      ).json()) as UpstreamProfile,
-    );
-    await c.env.SESSIONS.prepare(
-      "UPDATE sessions SET profile = ? WHERE id_hash = ?",
-    )
-      .bind(JSON.stringify(profile), session.id_hash)
-      .run();
-    return c.json(profile);
+    return c.json(await fetchUpstreamProfile(upstream, token));
   }),
 );
 

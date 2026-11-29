@@ -11,11 +11,7 @@ import {
   ui,
 } from "../../components/Ui";
 import { AlertCard } from "./components/AlertCard";
-import {
-  readAlertIds,
-  saveReadAlertIds,
-  type AlertItem,
-} from "./functions/alertsStorage";
+import { readAlertIds, type AlertItem } from "./functions/alertsStorage";
 import styles from "./Alerts.module.css";
 
 /** Notifications feed screen with local read-state tracking. */
@@ -54,34 +50,12 @@ export function Alerts() {
     return () => abort.abort();
   }, [key, load, offline]);
 
-  function markAll() {
-    const ids = [
-      ...new Set([...read, ...(items ?? []).map((item) => item.id)]),
-    ];
-    setRead(ids);
-    saveReadAlertIds(key, ids);
-    setConfirmed(true);
-  }
-
-  const unread = (items ?? []).filter(
-    (item) => !item.read_at && !read.includes(item.id),
-  ).length;
-
   return (
     <main>
       <header className={cx(styles.header, ui.spread)}>
         <h1>Notifications</h1>
-        {unread > 0 && (
-          <button type="button" className={styles.markButton} onClick={markAll}>
-            Mark All Read
-          </button>
-        )}
       </header>
-      {unread > 0 && (
-        <p className={styles.unreadBanner}>
-          {unread} unread notification{unread === 1 ? "" : "s"}
-        </p>
-      )}
+
       <div className={styles.list}>
         {offline && <Notice>Reconnect to load notifications.</Notice>}
         {error && (

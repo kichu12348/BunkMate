@@ -11,7 +11,7 @@ import type {
   Response as WorkerResponse,
   WebSocket as WorkerSocket,
 } from "@cloudflare/workers-types";
-import type { Profile } from "../domain/models";
+import type { Account } from "../domain/models";
 
 declare const WebSocketPair: new () => { 0: WorkerSocket; 1: WorkerSocket };
 const userAgent = "BunkMate Web";
@@ -263,7 +263,7 @@ function socketPayload(data: unknown) {
 
 export async function openForumSocket(
   base: string | undefined,
-  profile: Profile,
+  profile: Account,
   isSessionActive: () => Promise<boolean>,
 ) {
   const url = serviceUrl(base, forumService.socket, "The public forum");

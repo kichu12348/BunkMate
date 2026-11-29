@@ -9,7 +9,7 @@ Use Bun for package installation and scripts and Node.js 22.18 or later for Clou
 1. Run `bun install --frozen-lockfile` from the repository root, then change to `web/` for the following commands.
 2. Copy `.dev.vars.example` to `.dev.vars`. Set `BUNKMATE_API_URL` to the same student API origin as `EXPO_PUBLIC_API_URL` in the root `.env.local` file. Restart Vite after changing `.dev.vars`. Generate a key with `bun -e "console.log(Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64'))"` and set `BUNKMATE_SESSION_KEY` to that value.
 3. To enable the campus features, set `BUNKMATE_FORUM_URL` from `EXPO_PUBLIC_INSIGHTS_URL`, `BUNKMATE_KTU_URL` from `EXPO_PUBLIC_KTU_SCRAPER_BASE_URL`, `BUNKMATE_KLIPY_URL` from `EXPO_PUBLIC_KLIPY_API_URL`, and `BUNKMATE_KLIPY_KEY` from `EXPO_PUBLIC_KLIPY_API_KEY`. Keep the real values in the ignored Worker file.
-4. Apply the local D1 migration with `bun run cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --dir migrations --persist-to .cloudflare/state`.
+4. Apply the local D1 migration with `bun run wrangler d1 migrations apply SESSIONS --local`.
 5. Run `bun run dev` and use the local address Vite prints.
 
 Run `bun run build` followed by `bun run preview` to test the service worker, installation, or offline behavior. Browser smoke testing requires a secure context. Use localhost or an HTTPS Worker preview.
@@ -30,15 +30,15 @@ The default estimate uses three columns and six rows, with two students per benc
 
 ## Deployment
 
-The [staging preview](https://bunkmate-pwa-staging.iedc-bootcamp.workers.dev) uses the dedicated staging Worker and D1 database. Set `BUNKMATE_WORKER_NAME` and `BUNKMATE_D1_ID` in the build environment. The default D1 UUID is for local development. Apply the migration to the real database UUID before deploying.
+The [staging preview](https://bunkmate-pwa-staging.iedc-bootcamp.workers.dev) uses the dedicated staging Worker and D1 database under `env.staging` in `wrangler.jsonc`. The default D1 UUID (`00000000-0000-4000-8000-000000000001`) is a placeholder for local development — replace `database_id` with your real D1 database UUID and apply migrations before deploying.
 
-Configure the student API, session key, and campus service bindings listed above as Worker secrets, for example via `cf deploy --secrets-file` using a private local or CI file. Keep the session key stable across deployments in each environment. Saved student sessions expire after 14 days. Signing out clears them from the current browser. KTU passwords are used for the login request and the short-lived KTU session uses an encrypted, HttpOnly cookie. Service-worker caches contain the public app shell and static resources. Attendance snapshots, manual entries, duty leave documents, and profile photos live in IndexedDB.
+Keep local variables in `web/.dev.vars` (gitignored) and configure deployed secrets separately via `wrangler secret put <NAME>` (or `wrangler secret bulk` / `--env staging`). Keep the session key stable across deployments in each environment. Saved student sessions expire after 14 days. Signing out clears them from the current browser. KTU passwords are used for the login request and the short-lived KTU session uses an encrypted, HttpOnly cookie. Service-worker caches contain the public app shell and static resources. Attendance snapshots, manual entries, duty leave documents, and profile photos live in IndexedDB.
 
-Build and upload a staging version with:
+Build and deploy the staging environment with:
 
 ```sh
-bun run build --mode staging
-bun run deploy --prebuilt --mode staging --secrets-file path-to-private-secrets.json
+CLOUDFLARE_ENV=staging bun run build
+bun run deploy --env staging
 ```
 
 ## Checks

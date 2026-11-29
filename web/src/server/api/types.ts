@@ -3,15 +3,15 @@ import type { D1Database } from "@cloudflare/workers-types";
 
 export interface Env {
   SESSIONS: D1Database;
-  BUNKMATE_API_URL?: string;
-  BUNKMATE_SESSION_KEY?: string;
-  BUNKMATE_FORUM_URL?: string;
-  BUNKMATE_KTU_URL?: string;
-  BUNKMATE_KLIPY_KEY?: string;
-  BUNKMATE_KLIPY_URL?: string;
-  BUNKMATE_SEATING_ADMINS?: string;
-  BUNKMATE_HF_TOKEN?: string;
-  BUNKMATE_OCR_SPACE_URL?: string;
+  BUNKMATE_API_URL: string;
+  BUNKMATE_SESSION_KEY: string;
+  BUNKMATE_FORUM_URL: string;
+  BUNKMATE_KTU_URL: string;
+  BUNKMATE_KLIPY_KEY: string;
+  BUNKMATE_KLIPY_URL: string;
+  BUNKMATE_SEATING_ADMINS: string;
+  BUNKMATE_HF_TOKEN: string;
+  BUNKMATE_OCR_SPACE_URL: string;
 }
 
 export interface Session {

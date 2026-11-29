@@ -83,8 +83,28 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: stylesheet },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
+      {
+        rel: "icon",
+        href: "/favicon-light.png",
+        type: "image/png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        rel: "icon",
+        href: "/favicon-dark.png",
+        type: "image/png",
+        media: "(prefers-color-scheme: dark)",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "/icons/apple-touch-icon-light.png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "/icons/apple-touch-icon-dark.png",
+        media: "(prefers-color-scheme: dark)",
+      },
     ],
   }),
   shellComponent: Document,

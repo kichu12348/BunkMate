@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import type { Profile } from "../../../domain/models";
 import { findGifs, forumHistory, openForumSocket } from "../../campus";
 import { sha256Base64 } from "../crypto";
 import {
@@ -10,6 +9,7 @@ import {
   requireSession,
 } from "../middleware";
 import { loadSession } from "../session-store";
+import { parseAccount } from "../student-client";
 import type { AppEnv } from "../types";
 
 /** Public forum WebSocket, history pagination, and GIF search routes mounted at `/api/forum`. */
@@ -30,7 +30,7 @@ forumRoutes.get("/socket", async (c) => {
   }
   return openForumSocket(
     c.env.BUNKMATE_FORUM_URL,
-    JSON.parse(session.profile) as Profile,
+    parseAccount(session.profile),
     async () => (await loadSession(c))?.id_hash === session.id_hash,
   );
 });

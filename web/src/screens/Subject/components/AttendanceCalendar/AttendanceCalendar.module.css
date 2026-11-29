@@ -1,15 +1,20 @@
 .monthBar {
-  margin-top: 8px;
+  margin-bottom: 8px;
 }
 
 .calendar {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 2px;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border-radius: 12px;
   padding: 12px;
   box-shadow: 0 2px 4px var(--shadow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
 }
 
 .weekday {
@@ -29,12 +34,11 @@
   gap: 2px;
   border: 0;
   border-radius: 4px;
-  background: color-mix(
-    in srgb,
-    var(--tone, var(--border)) 45%,
-    var(--surface)
-  );
+  /* gradient is applied via inline style; fallback for empty cells */
+  background: color-mix(in srgb, var(--border) 25%, var(--surface));
   font-size: 12px;
+  overflow: hidden;
+  position: relative;
 }
 
 .dayCell small {

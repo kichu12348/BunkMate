@@ -81,6 +81,17 @@ function pwa(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [seatingOcr(), cloudflare(), tanstackStart(), react(), pwa()],
+  plugins: [
+    seatingOcr(),
+    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    tanstackStart({
+      prerender: {
+        crawlLinks: true,
+        enabled: true,
+      },
+    }),
+    react(),
+    pwa(),
+  ],
   build: { target: "safari17" },
 });

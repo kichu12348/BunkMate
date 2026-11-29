@@ -1,4 +1,4 @@
-import type { Profile } from "../../../../domain/models";
+import type { Account } from "../../../../domain/models";
 import {
   ActionButton,
   Notice,
@@ -16,7 +16,7 @@ export function SwitchAccountSheet({
   onConfirm,
   onClose,
 }: {
-  target: Profile;
+  target: Account;
   busy: boolean;
   error: string;
   onConfirm: () => void;
@@ -48,7 +48,7 @@ export function RemoveAccountSheet({
   onConfirm,
   onClose,
 }: {
-  account: Profile;
+  account: Account;
   busy: boolean;
   error: string;
   onConfirm: () => void;

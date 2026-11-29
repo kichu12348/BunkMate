@@ -4,7 +4,7 @@ import type {
   ManualMark,
   Slot,
 } from "@bunkmate/core/attendance-types";
-import type { DutyLeave, Profile } from "../domain/models";
+import type { Account, DutyLeave } from "../domain/models";
 
 let database: Promise<IDBDatabase> | undefined;
 
@@ -57,23 +57,35 @@ async function transact<T>(
 }
 
 interface OfflineProfile {
-  profile: Profile;
+  profile: Account;
   verifiedAt: number;
 }
-export async function getOfflineProfile() {
+export async function getOfflineProfile(): Promise<Account | undefined> {
   const value = await transact<OfflineProfile | undefined>(
     "app",
     "readonly",
     (store) => store.get("active"),
   );
-  return value && Date.now() - value.verifiedAt < 14 * 24 * 60 * 60 * 1000
-    ? value.profile
-    : undefined;
+  if (!value || Date.now() - value.verifiedAt >= 14 * 24 * 60 * 60 * 1000) {
+    return undefined;
+  }
+  const { id, name, username } = value.profile;
+  return { id, name, username };
 }
-export function setOfflineProfile(profile?: Profile) {
-  if (profile)
+export function setOfflineProfile(account?: Account) {
+  if (account)
     return transact("app", "readwrite", (store) =>
-      store.put({ profile, verifiedAt: Date.now() }, "active"),
+      store.put(
+        {
+          profile: {
+            id: account.id,
+            name: account.name,
+            username: account.username,
+          },
+          verifiedAt: Date.now(),
+        },
+        "active",
+      ),
     );
   return transact("app", "readwrite", (store) => store.delete("active"));
 }
@@ -91,19 +103,16 @@ export function saveProfilePhoto(account: string, photo?: Blob) {
     : transact("app", "readwrite", (store) => store.delete(key));
 }
 
-function snapshotKey(profile: Profile) {
-  return [profile.id, profile.year, profile.semester];
-}
-export function getSnapshot(profile: Profile) {
+export function getSnapshot(account: string) {
   return transact<AttendanceSnapshot | undefined>(
     "snapshots",
     "readonly",
-    (store) => store.get(snapshotKey(profile)),
+    (store) => store.get(account),
   );
 }
-export function putSnapshot(profile: Profile, snapshot: AttendanceSnapshot) {
+export function putSnapshot(account: string, snapshot: AttendanceSnapshot) {
   return transact("snapshots", "readwrite", (store) =>
-    store.put(snapshot, snapshotKey(profile)),
+    store.put(snapshot, account),
   );
 }
 

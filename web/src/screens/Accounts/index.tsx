@@ -3,7 +3,7 @@ import { useState } from "react";
 import { api, message } from "../../client/api";
 import { useApp } from "../../client/app-state";
 import { useResource } from "../../client/use-resource";
-import type { Profile } from "../../domain/models";
+import type { Account, Profile } from "../../domain/models";
 import { cx } from "../../components/functions/cx";
 import { Login } from "../Login";
 import {
@@ -31,16 +31,16 @@ export function Accounts() {
   const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [remove, setRemove] = useState<Profile>();
-  const [target, setTarget] = useState<Profile>();
+  const [remove, setRemove] = useState<Account>();
+  const [target, setTarget] = useState<Account>();
   const {
     data,
     loading,
     error: loadError,
     retry,
-  } = useResource<Profile[]>("accounts");
+  } = useResource<Account[]>("accounts");
 
-  async function switchTo(account: Profile) {
+  async function switchTo(account: Account) {
     setBusy(true);
     setError("");
     try {

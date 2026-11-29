@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import type { SurveyStartData } from "@bunkmate/core/api-types";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { api, message } from "../../client/api";
@@ -103,7 +103,7 @@ function SurveyForm({
       setSubmitDialog("review");
   }
 
-  async function submit(event?: FormEvent<HTMLFormElement>) {
+  async function submit(event?: SubmitEvent) {
     event?.preventDefault();
     if (!survey || busy) return;
     setSubmitDialog(undefined);

@@ -1,4 +1,4 @@
-import type { Profile } from "../../../../domain/models";
+import type { Account } from "../../../../domain/models";
 import { cx } from "../../../../components/functions/cx";
 import { Icon, IconButton } from "../../../../components/Ui";
 import styles from "./AccountRow.module.css";
@@ -11,7 +11,7 @@ export function AccountRow({
   onSelect,
   onRemove,
 }: {
-  account: Profile;
+  account: Account;
   active: boolean;
   disabled: boolean;
   onSelect: () => void;

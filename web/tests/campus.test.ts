@@ -96,7 +96,7 @@ function fixture() {
 
 afterEach(() => mock.restore());
 
-test("switches saved student sessions and signs them all out without exposing tokens", async () => {
+test("switches saved student sessions, promotes topmost remaining account on logout, and signs out when none remain", async () => {
   const { request, studentFetch, jar } = fixture();
   studentFetch();
   expect(
@@ -121,7 +121,23 @@ test("switches saved student sessions and signs them all out without exposing to
   expect(
     (await (await request("accounts/switch", "2", { account: "1" })).json()).id,
   ).toBe("1");
-  expect((await request("logout", "1", {})).status).toBe(200);
+
+  const firstLogout = await request("logout", "1", {});
+  expect(firstLogout.status).toBe(200);
+  expect(await firstLogout.json()).toEqual({
+    ok: true,
+    profile: fakeProfile("2"),
+  });
+  expect((await (await request("session")).json()).id).toBe("2");
+  expect(
+    (await (await request("accounts", "2")).json()).map(
+      (account: { id: string }) => account.id,
+    ),
+  ).toEqual(["2"]);
+
+  const lastLogout = await request("logout", "2", {});
+  expect(lastLogout.status).toBe(200);
+  expect(await lastLogout.json()).toEqual({ ok: true, profile: null });
   expect(jar.size).toBe(0);
   expect((await request("session")).status).toBe(401);
 });

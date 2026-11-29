@@ -2,7 +2,7 @@ import { useState } from "react";
 import { localDate } from "@bunkmate/core/attendance";
 import type { Lesson, Subject } from "@bunkmate/core/attendance-types";
 import { cx } from "../../../../components/functions/cx";
-import { Icon, IconButton, toneClass, ui } from "../../../../components/Ui";
+import { Icon, IconButton, ui } from "../../../../components/Ui";
 import {
   buildCalendarDays,
   dayNames,
@@ -11,6 +11,7 @@ import {
 } from "../../functions/subjectHelpers";
 import { AttendanceDaySheet } from "../AttendanceDaySheet";
 import styles from "./AttendanceCalendar.module.css";
+import { buildCellGradient } from "./functions/buildCellGradient";
 
 /** Monthly attendance pattern calendar with day detail modal trigger. */
 export function AttendanceCalendar({
@@ -45,48 +46,47 @@ export function AttendanceCalendar({
         <p className={ui.muted}>
           Your attendance pattern for {monthFormatter.format(month)}
         </p>
-        <div className={cx(ui.spread, styles.monthBar)}>
-          <IconButton
-            aria-label="Previous month"
-            onClick={() => changeMonth(-1)}
-          >
-            <Icon name="chevron-back" />
-          </IconButton>
-          <strong>{monthFormatter.format(month)}</strong>
-          <IconButton
-            aria-label="Next month"
-            disabled={
-              month.getFullYear() === now.getFullYear() &&
-              month.getMonth() === now.getMonth()
-            }
-            onClick={() => changeMonth(1)}
-          >
-            <Icon name="chevron-forward" />
-          </IconButton>
-        </div>
         <div className={styles.calendar}>
-          {dayNames.map((name, index) => (
-            <span className={styles.weekday} key={index}>
-              {name}
-            </span>
-          ))}
-          {cells.map(({ date, key, within, count, tone }) => (
-            <button
-              type="button"
-              className={cx(
-                styles.dayCell,
-                toneClass(tone),
-                !within && styles.adjacent,
-              )}
-              key={key}
-              disabled={!within || date.getDay() === 0 || date > now}
-              aria-label={fullDateFormatter.format(date)}
-              onClick={() => setDay(key)}
+          <div className={cx(ui.spread, styles.monthBar)}>
+            <IconButton
+              aria-label="Previous month"
+              onClick={() => changeMonth(-1)}
             >
-              <strong>{date.getDate()}</strong>
-              {count > 0 && <small>{count}</small>}
-            </button>
-          ))}
+              <Icon name="chevron-back" />
+            </IconButton>
+            <strong>{monthFormatter.format(month)}</strong>
+            <IconButton
+              aria-label="Next month"
+              disabled={
+                month.getFullYear() === now.getFullYear() &&
+                month.getMonth() === now.getMonth()
+              }
+              onClick={() => changeMonth(1)}
+            >
+              <Icon name="chevron-forward" />
+            </IconButton>
+          </div>
+          <div className={styles.grid}>
+            {dayNames.map((name, index) => (
+              <span className={styles.weekday} key={index}>
+                {name}
+              </span>
+            ))}
+            {cells.map(({ date, key, within, count, gradientTones }) => (
+              <button
+                type="button"
+                className={cx(styles.dayCell, !within && styles.adjacent)}
+                style={{ background: buildCellGradient(gradientTones) }}
+                key={key}
+                disabled={!within || date.getDay() === 0 || date > now}
+                aria-label={fullDateFormatter.format(date)}
+                onClick={() => setDay(key)}
+              >
+                <strong>{date.getDate()}</strong>
+                {count > 0 && <small>{count}</small>}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
       {day && (

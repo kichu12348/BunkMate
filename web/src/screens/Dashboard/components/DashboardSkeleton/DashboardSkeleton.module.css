@@ -1,0 +1,254 @@
+.skeleton {
+  --skeleton-base: color-mix(in srgb, var(--border) 75%, var(--surface));
+  --skeleton-shine: color-mix(in srgb, var(--border) 32%, var(--surface));
+}
+
+@supports (color: light-dark(white, black)) {
+  .skeleton {
+    --skeleton-shine: light-dark(
+      color-mix(in srgb, var(--border) 28%, var(--surface)),
+      color-mix(in srgb, var(--text) 14%, var(--surface))
+    );
+  }
+}
+
+.bone {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 0%,
+    var(--skeleton-base) 35%,
+    var(--skeleton-shine) 50%,
+    var(--skeleton-base) 65%,
+    var(--skeleton-base) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.overallCard {
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  margin: 0 0 16px;
+}
+
+.overallTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.overallHeading {
+  width: 156px;
+  height: 20px;
+}
+
+.overallIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.overallBody {
+  padding: 20px;
+}
+
+.score {
+  display: grid;
+  justify-items: center;
+}
+
+.scoreValue {
+  width: 118px;
+  height: 48px;
+  border-radius: 12px;
+  margin-bottom: 4px;
+}
+
+.scoreCount {
+  width: 84px;
+  height: 20px;
+  margin-bottom: 8px;
+}
+
+.scoreUpdated {
+  width: 144px;
+  height: 14px;
+  margin-block: 6px;
+}
+
+.statusCounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 20px;
+}
+
+.statusItem {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding-block: 10px;
+}
+
+.statusValue {
+  width: 28px;
+  height: 24px;
+  border-radius: 8px;
+}
+
+.statusLabel {
+  width: 52px;
+  height: 14px;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filterChip {
+  flex: 1 0 0;
+  min-width: 54px;
+  min-height: 32px;
+  padding-inline: 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+
+.filterChipBar {
+  height: 11px;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 8px 12px;
+}
+
+.sectionIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.sectionTitle {
+  width: 176px;
+  height: 18px;
+}
+
+.subjectCard {
+  padding: 16px;
+  margin-block: 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.subjectRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.subjectTitles {
+  flex: 1;
+  min-width: 0;
+}
+
+.subjectName {
+  height: 18px;
+}
+
+.subjectCode {
+  width: 32%;
+  height: 12px;
+  margin-top: 6px;
+}
+
+.statusBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.subjectStats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.statItem {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.statLabel {
+  width: 62px;
+  height: 12px;
+}
+
+.statValue {
+  width: 48px;
+  height: 20px;
+  border-radius: 8px;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 6px;
+  border-radius: 4px;
+}
+
+.progressText {
+  width: 38px;
+  height: 12px;
+  flex: none;
+}
+
+.advice {
+  width: 58%;
+  height: 14px;
+  margin: 14px auto 2px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+    background-position: 100% 0;
+  }
+}

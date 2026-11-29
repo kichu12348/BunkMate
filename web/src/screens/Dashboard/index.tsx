@@ -12,11 +12,11 @@ import {
   Icon,
   LaunchBanner,
   Notice,
-  Spinner,
   toneClass,
   ui,
 } from "../../components/Ui";
 import { DashboardHeader } from "./components/DashboardHeader";
+import { DashboardSkeleton } from "./components/DashboardSkeleton";
 import { OverallCard } from "./components/OverallCard";
 import { PreferenceSheet } from "./components/PreferenceSheet";
 import { SubjectCard } from "./components/SubjectCard";
@@ -57,6 +57,8 @@ export function Dashboard() {
     safe: rows.filter(({ stats }) => stats.status === "safe"),
   };
   const options = select === "semester" ? semesters : academicYears();
+  const currentValue =
+    select === "semester" ? profile?.semester || "0" : profile?.year || "0";
   const updated = snapshot ? timeAgo(snapshot.updatedAt) : "";
   const schoolYear = profile?.year || "0";
   const semester =
@@ -115,12 +117,7 @@ export function Dashboard() {
             Retry
           </ActionButton>
         )}
-        {!snapshot && loading && (
-          <section className={styles.loadingCard} aria-busy="true">
-            <Spinner />
-            <span className="sr-only">Loading attendance</span>
-          </section>
-        )}
+        {!snapshot && loading && <DashboardSkeleton />}
         {!snapshot && !loading && (
           <Link className={actionClasses({ variant: "outline" })} to="/ktu">
             <Icon name="school-outline" /> KTU Results
@@ -199,6 +196,7 @@ export function Dashboard() {
         <PreferenceSheet
           kind={select}
           options={options}
+          currentValue={currentValue}
           busy={filterBusy}
           error={filterError}
           onSelect={(value) => void change(value)}

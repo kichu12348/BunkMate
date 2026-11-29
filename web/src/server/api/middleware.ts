@@ -1,10 +1,9 @@
 import type { StudentRequest } from "@bunkmate/core/student-api";
 import type { Context, Hono, MiddlewareHandler } from "hono";
 import { createMiddleware } from "hono/factory";
-import type { Profile } from "../../domain/models";
 import { isSeatingAdmin } from "../exam-seating";
 import { SESSION_COOKIE, clearHostCookie, loadSession } from "./session-store";
-import { requestStudentService } from "./student-client";
+import { parseAccount, requestStudentService } from "./student-client";
 import type { AppEnv } from "./types";
 
 /** Attaches Cache-Control and X-Content-Type-Options to HTTP responses without touching 101 WebSockets. */
@@ -70,8 +69,8 @@ export function requireSeatingAdmin(
   forbiddenMessage: string,
 ): MiddlewareHandler<AppEnv> {
   return createMiddleware<AppEnv>(async (c, next) => {
-    const profile = JSON.parse(c.get("session").profile) as Profile;
-    if (!isSeatingAdmin(c.env.BUNKMATE_SEATING_ADMINS, profile.username)) {
+    const account = parseAccount(c.get("session").profile);
+    if (!isSeatingAdmin(c.env.BUNKMATE_SEATING_ADMINS, account.username)) {
       return c.json({ message: forbiddenMessage }, 403);
     }
     await next();

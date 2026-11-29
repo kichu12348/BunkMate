@@ -1,7 +1,10 @@
-export interface Profile {
+export interface Account {
   id: string;
   name: string;
   username: string;
+}
+
+export interface Profile extends Account {
   year: string;
   semester: string;
 }

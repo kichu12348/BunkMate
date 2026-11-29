@@ -52,6 +52,7 @@ body {
   min-width: 280px;
   min-height: 100dvh;
 }
+
 h1,
 h2,
 h3,
@@ -191,6 +192,16 @@ textarea:focus-visible {
   opacity: 1;
 }
 
+@media screen and (min-width: 769px) {
+  body[data-modal-active="true"] {
+    margin-right: 15px;
+    overflow: hidden;
+  }
+  body[data-modal-active="true"] .tab-bar {
+    padding-right: 10px;
+  }
+}
+
 @media (max-width: 330px) {
   .tab-link {
     padding-inline: 6px;
@@ -225,5 +236,16 @@ textarea:focus-visible {
 @media (prefers-contrast: more) {
   :root {
     --secondary-text: var(--text);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
   }
 }

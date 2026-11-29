@@ -24,11 +24,11 @@ export function Sheet({
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.dataset.modalActive = "true";
+
     return () => {
       dialog?.close();
-      document.body.style.overflow = overflow;
+      document.body.dataset.modalActive = "false";
     };
   }, []);
 

@@ -29,7 +29,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
   padding: 7px 14px;
   border: 1px dashed transparent;
   border-radius: 22px;

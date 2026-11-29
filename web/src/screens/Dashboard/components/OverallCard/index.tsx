@@ -1,5 +1,4 @@
 import { attendanceStatus, percentage } from "@bunkmate/core/attendance";
-import { Link } from "@tanstack/react-router";
 import { cx } from "../../../../components/functions/cx";
 import { Icon, toneClass, ui } from "../../../../components/Ui";
 import {
@@ -64,10 +63,6 @@ export function OverallCard({
           ))}
         </div>
       </div>
-      <Link className={styles.ktuLink} to="/ktu">
-        <Icon name="school-outline" size={16} /> KTU Results{" "}
-        <Icon name="chevron-forward" size={14} className={styles.ktuChevron} />
-      </Link>
     </section>
   );
 }

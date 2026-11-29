@@ -1,7 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { cx } from "../../../../components/functions/cx";
 import { GetApp } from "../../../../components/GetApp";
-import { Chip, Icon, iconButtonClasses, ui } from "../../../../components/Ui";
+import { Chip, Icon, ui } from "../../../../components/Ui";
 import styles from "./DashboardHeader.module.css";
 
 /** Dashboard greeting header, public forum link, academic filter triggers, and app install button. */
@@ -27,15 +26,7 @@ export function DashboardHeader({
           <h1>Hello, {name || "Student"}!</h1>
           <p>Track your attendance progress</p>
         </div>
-        <div className={ui.inline}>
-          <Link
-            to="/forum"
-            className={iconButtonClasses(styles.headerAction)}
-            aria-label="Public Forum"
-          >
-            <Icon name="chatbubbles" size={28} />
-          </Link>
-        </div>
+        <div className={ui.inline} />
       </div>
       <div className={cx(ui.inline, styles.filters)}>
         <Chip
